@@ -1,0 +1,2457 @@
+<!DOCTYPE html>
+<html lang="th"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Change at Home | ออกแบบ ก่อสร้าง และรีโนเวต</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Montserrat (เฉพาะโลโก้) & Sarabun (ทั้งเว็บไซต์) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Sarabun', 'TH Sarabun New', 'TH SarabunPSK', 'sans-serif'],
+                        logo: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        paper: '#FAF8F5',
+                        sand: '#F2EFE9',
+                        charcoal: '#1C1C1B',
+                        navy: '#112233',
+                        stone: '#6B6862',
+                        line: '#E4DFD7',
+                        amber: '#C87932',
+                        'amber-dark': '#A86224',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+            background-color: #FAF8F5;
+            color: #1C1C1B;
+            font-family: 'Sarabun', 'TH Sarabun New', 'THSarabunNew', sans-serif;
+            font-size: 17px;
+        }
+        body {
+            font-family: 'Sarabun', 'TH Sarabun New', 'THSarabunNew', sans-serif;
+            background-color: #FAF8F5;
+            color: #1C1C1B;
+            font-size: 17.5px;
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            line-height: 1.4 !important;
+            margin-bottom: 0.5em;
+        }
+        .brand-wordmark {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            color: #112233;
+            text-transform: uppercase;
+            line-height: 1.25;
+        }
+        .brand-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            color: #C87932;
+            text-transform: uppercase;
+            line-height: 1.3;
+        }
+        .gif-transparent {
+            background: transparent !important;
+            mix-blend-mode: multiply;
+            filter: contrast(1.08) brightness(1.04);
+            isolation: isolate;
+        }
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: #E4DFD7;
+            height: 2px;
+            width: 100%;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #C87932;
+            cursor: pointer;
+            border: 2px solid #FAF8F5;
+            box-shadow: 0 0 0 1px #C87932;
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #C87932;
+            cursor: pointer;
+            border: 2px solid #FAF8F5;
+            box-shadow: 0 0 0 1px #C87932;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF8F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D1CBC0;
+        }
+        .modal-backdrop {
+            background-color: rgba(17, 34, 51, 0.72);
+        }
+        .tab-active {
+            color: #112233;
+            border-bottom-color: #C87932;
+        }
+        .boq-table th,
+        .boq-table td {
+            padding: 0.85rem 1rem;
+            line-height: 1.65;
+            vertical-align: top;
+        }
+        .image-zoom {
+            transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .group:hover .image-zoom {
+            transform: scale(1.03);
+        }
+
+        /* ==================== Splash / Preloader Logo Morph Animation ==================== */
+        .cah-preloader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: grid;
+            place-items: center;
+            background-color: #FAF8F5;
+            transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s ease;
+        }
+        .cah-preloader.is-done {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .cah-preloader__stage {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 1.5rem;
+            width: min(92vw, 720px);
+        }
+        @media (min-width: 640px) {
+            .cah-preloader__stage {
+                flex-direction: row;
+                gap: 1.25rem;
+            }
+        }
+        .cah-preloader__building {
+            width: min(46vw, 220px);
+            height: min(48vw, 230px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            filter: drop-shadow(0 14px 28px rgba(17, 34, 51, 0.12));
+        }
+        .cah-preloader__wordmark {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: clamp(1.75rem, 4.4vw, 3.2rem);
+            line-height: 1.05;
+            letter-spacing: 0.06em;
+            color: #112233;
+            text-transform: uppercase;
+            text-shadow:
+                0 2px 0 #C87932,
+                0 4px 0 #A86224,
+                0 12px 24px rgba(17, 34, 51, 0.16);
+            opacity: 0;
+            transform: translateX(-24px) scale(0.95);
+            will-change: transform, opacity;
+        }
+        @media (min-width: 640px) {
+            .cah-preloader__wordmark {
+                align-items: flex-start;
+            }
+        }
+        .cah-preloader__wordmark.is-animating {
+            animation: cahWordFlash 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .cah-preloader__sub {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: clamp(0.68rem, 1.3vw, 0.85rem);
+            letter-spacing: 0.24em;
+            color: #C87932;
+            text-shadow: none;
+            margin-top: 0.35rem;
+        }
+        @keyframes cahWordFlash {
+            0% { opacity: 0; transform: translateX(-24px) scale(0.95); }
+            24% { opacity: 1; transform: translateX(0) scale(1); }
+            65% { opacity: 1; transform: translateX(4px) scale(1); }
+            100% { opacity: 0; transform: translateX(18px) scale(0.97); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .cah-preloader__wordmark.is-animating { animation: none; opacity: 0; }
+        }
+
+        /* ==================== Smart Floating Header ==================== */
+        #main-header {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+            will-change: transform;
+        }
+        #main-header.header-hidden {
+            transform: translateY(-100%);
+        }
+    </style>
+</head>
+<body class="bg-paper text-charcoal selection:bg-amber selection:text-paper overflow-x-hidden">
+
+    <!-- ==================== Default Building Logo SVG Template ==================== -->
+    <template id="default-building-svg">
+        <svg viewBox="0 0 260 270" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+            <defs>
+                <linearGradient id="cah-gold-arc" x1="150" y1="15" x2="70" y2="255" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFE0A3" stop-opacity="0.2"></stop>
+                    <stop offset="40%" stop-color="#F5B041" stop-opacity="1"></stop>
+                    <stop offset="70%" stop-color="#FFF0C8" stop-opacity="1"></stop>
+                    <stop offset="100%" stop-color="#D47A2A" stop-opacity="0.3"></stop>
+                </linearGradient>
+                <clipPath id="cah-left-old"><path d="M0 0 H155 Q118 135 72 270 H0 Z"></path></clipPath>
+                <clipPath id="cah-right-new"><path d="M155 0 H260 V270 H72 Q118 135 155 0 Z"></path></clipPath>
+            </defs>
+            <ellipse cx="132" cy="252" rx="108" ry="8" fill="#112233" fill-opacity="0.08"></ellipse>
+            <g clip-path="url(#cah-left-old)">
+                <g stroke="#6B6862" stroke-width="1.8" opacity="0.85">
+                    <line x1="20" y1="68" x2="20" y2="250"></line><line x1="42" y1="68" x2="42" y2="250"></line>
+                    <line x1="20" y1="100" x2="42" y2="100"></line><line x1="20" y1="138" x2="42" y2="138"></line>
+                    <line x1="20" y1="176" x2="42" y2="176"></line><line x1="20" y1="214" x2="42" y2="214"></line>
+                    <line x1="20" y1="100" x2="42" y2="138" stroke-width="1"></line><line x1="42" y1="100" x2="20" y2="138" stroke-width="1"></line>
+                    <line x1="20" y1="176" x2="42" y2="214" stroke-width="1"></line><line x1="42" y1="176" x2="20" y2="214" stroke-width="1"></line>
+                    <line x1="8" y1="250" x2="20" y2="195"></line><line x1="15" y1="250" x2="24" y2="195"></line>
+                </g>
+                <rect x="48" y="34" width="164" height="216" fill="#C9C3B8" stroke="#7A756C" stroke-width="1.5"></rect>
+                <rect x="44" y="30" width="172" height="8" fill="#A39D92"></rect>
+                <rect x="52" y="42" width="156" height="62" fill="#B5AFA3" opacity="0.55"></rect>
+                <rect x="52" y="114" width="156" height="62" fill="#D4CFC5" opacity="0.5"></rect>
+                <rect x="46" y="106" width="168" height="7" fill="#9E988D"></rect>
+                <rect x="46" y="176" width="168" height="7" fill="#9E988D"></rect>
+                <rect x="64" y="54" width="54" height="42" fill="#5E564E" stroke="#47413B" stroke-width="2"></rect>
+                <line x1="82" y1="54" x2="82" y2="96" stroke="#C9C3B8" stroke-width="1.5"></line>
+                <line x1="100" y1="54" x2="100" y2="96" stroke="#C9C3B8" stroke-width="1.5"></line>
+                <line x1="64" y1="75" x2="118" y2="75" stroke="#C9C3B8" stroke-width="1.5"></line>
+                <rect x="64" y="122" width="54" height="44" fill="#5E564E" stroke="#47413B" stroke-width="2"></rect>
+                <line x1="82" y1="122" x2="82" y2="166" stroke="#C9C3B8" stroke-width="1.5"></line>
+                <line x1="100" y1="122" x2="100" y2="166" stroke="#C9C3B8" stroke-width="1.5"></line>
+                <line x1="64" y1="144" x2="118" y2="144" stroke="#C9C3B8" stroke-width="1.5"></line>
+                <rect x="58" y="188" width="66" height="62" fill="#7D7872" stroke="#4E4A45" stroke-width="1.5"></rect>
+                <g stroke="#5A5550" stroke-width="1.2">
+                    <line x1="58" y1="196" x2="124" y2="196"></line><line x1="58" y1="204" x2="124" y2="204"></line>
+                    <line x1="58" y1="212" x2="124" y2="212"></line><line x1="58" y1="220" x2="124" y2="220"></line>
+                    <line x1="58" y1="228" x2="124" y2="228"></line><line x1="58" y1="236" x2="124" y2="236"></line>
+                    <line x1="58" y1="244" x2="124" y2="244"></line>
+                </g>
+            </g>
+            <g clip-path="url(#cah-right-new)">
+                <rect x="48" y="34" width="164" height="216" fill="#1F2429"></rect>
+                <rect x="44" y="28" width="172" height="10" fill="#2A3138"></rect>
+                <rect x="56" y="42" width="148" height="60" fill="#2C3238"></rect>
+                <rect x="132" y="44" width="66" height="56" fill="#9E5E2D"></rect>
+                <circle cx="152" cy="49" r="3.5" fill="#FFE0A3" opacity="0.9"></circle>
+                <circle cx="182" cy="49" r="3.5" fill="#FFE0A3" opacity="0.9"></circle>
+                <rect x="130" y="54" width="42" height="44" fill="#3A4652" stroke="#111518" stroke-width="2"></rect>
+                <rect x="44" y="102" width="172" height="8" fill="#14181C"></rect>
+                <rect x="56" y="110" width="148" height="66" fill="#252B31"></rect>
+                <rect x="86" y="116" width="84" height="54" fill="#FCE7C8" fill-opacity="0.82" stroke="#14181C" stroke-width="2.5"></rect>
+                <line x1="128" y1="116" x2="128" y2="170" stroke="#14181C" stroke-width="2"></line>
+                <g stroke="#B8733B" stroke-width="2.5">
+                    <line x1="176" y1="114" x2="176" y2="172"></line><line x1="183" y1="114" x2="183" y2="172"></line>
+                    <line x1="190" y1="114" x2="190" y2="172"></line><line x1="197" y1="114" x2="197" y2="172"></line>
+                </g>
+                <rect x="44" y="176" width="172" height="8" fill="#14181C"></rect>
+                <rect x="56" y="184" width="148" height="66" fill="#1E2328"></rect>
+                <rect x="116" y="192" width="76" height="58" fill="#FDE5BE" fill-opacity="0.9" stroke="#111518" stroke-width="2.5"></rect>
+                <line x1="142" y1="192" x2="142" y2="250" stroke="#111518" stroke-width="2"></line>
+                <line x1="168" y1="192" x2="168" y2="250" stroke="#111518" stroke-width="2"></line>
+                <circle cx="198" cy="204" r="3" fill="#FFD996"></circle>
+                <rect x="96" y="236" width="22" height="14" fill="#4E555C"></rect>
+                <circle cx="103" cy="233" r="5" fill="#4E7052"></circle>
+                <circle cx="111" cy="231" r="6" fill="#3D5C41"></circle>
+            </g>
+            <rect x="34" y="248" width="192" height="6" rx="1" fill="#8C877E"></rect>
+            <path d="M155 16 Q118 135 72 258" stroke="url(#cah-gold-arc)" stroke-width="5" stroke-linecap="round" opacity="0.5"></path>
+            <path d="M155 16 Q118 135 72 258" stroke="#FFF4D6" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+    </template>
+
+    <!-- ==================== Splash / Preloader Logo Morph Overlay ==================== -->
+    <div id="cah-preloader" class="cah-preloader is-done" aria-hidden="true">
+        <div class="cah-preloader__stage">
+            <div id="preloader-building-wrap" class="relative flex items-center justify-center shrink-0">
+                <img id="preloader-img-plain" src="Gemini_Generated_Image_fbbe3b973d7099d1_2.png" alt="Change at Home" class="cah-preloader__building object-contain" onerror="this.style.display='none'; document.getElementById('preloader-logo-mark').style.display='flex';">
+                <img id="preloader-img-full" src="Gemini_Generated_Image_3ff385d18f66cb17.jpeg" alt="Change at Home Renovate" class="absolute inset-0 w-full h-full object-contain transition-all duration-500 pointer-events-none opacity-0 scale-95" onerror="this.style.display='none';">
+                <div id="preloader-logo-mark" class="cah-preloader__building hidden"></div>
+            </div>
+            <div id="preloader-wordmark" class="cah-preloader__wordmark" aria-hidden="true">
+                <span>CHANGE</span>
+                <span>AT HOME</span>
+                <span class="cah-preloader__sub">RENOVATE • DESIGN</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ปุ่มทดสอบแอนิเมชันโลโก้ซ้ำมุมซ้ายล่าง -->
+    <button onclick="playLogoSplash(1750)" class="fixed bottom-5 left-5 z-[70] px-4 py-2 bg-paper/95 border border-line text-navy text-[15px] font-medium rounded-sm shadow-sm hover:border-amber hover:text-amber transition-colors">
+        เล่นแอนิเมชันโลโก้ซ้ำ
+    </button>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==================== Admin Bar ==================== -->
+    <div id="admin-bar" class="hidden bg-navy text-paper sticky top-0 z-[60] border-b border-navy">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-2.5 flex flex-wrap items-center justify-between gap-3 text-[16px]">
+            <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber inline-block"></span>
+                <span class="font-medium">โหมดเจ้าของระบบ (Admin)</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+                <button id="toggle-edit-text-btn" onclick="toggleInlineTextEdit()" class="px-4 py-1 bg-paper/10 hover:bg-paper/20 border border-paper/30 rounded-sm transition-colors">เปิดโหมดแก้ข้อความหน้าเว็บ</button>
+                <button onclick="openPriceSettingsModal()" class="px-4 py-1 bg-paper/10 hover:bg-paper/20 border border-paper/30 rounded-sm transition-colors">
+                    ตั้งค่าเรทราคา &amp; หมวดหมู่
+                </button>
+                <button onclick="openLineSettingsModal()" class="px-4 py-1 bg-paper/10 hover:bg-paper/20 border border-paper/30 rounded-sm transition-colors">
+                    ตั้งค่า LINE
+                </button>
+                <button onclick="openBrandSettingsModal()" class="px-4 py-1 bg-paper/10 hover:bg-paper/20 border border-paper/30 rounded-sm transition-colors">
+                    ตั้งค่าโลโก้แบรนด์
+                </button>
+                <button onclick="openProjectFormModal()" class="px-4 py-1 bg-amber hover:bg-amber-dark text-paper rounded-sm font-medium transition-colors">
+                    + เพิ่มผลงานใหม่
+                </button>
+                <button onclick="logoutAdmin()" class="px-3 py-1 text-paper/80 hover:text-paper underline text-[15px]">
+                    ออกจากระบบ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== Main Navigation Header ==================== -->
+    <header id="main-header" class="bg-paper/95 backdrop-blur-sm border-b border-line sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between gap-4">
+            <a href="#home" class="flex items-center gap-3 shrink-0">
+                <div id="header-logo-mark" class="w-14 h-14 flex items-center justify-center shrink-0"></div>
+                <div class="leading-tight">
+                    <div class="brand-wordmark text-[15px] sm:text-[17px]">Change at Home</div>
+                    <div class="brand-subtitle text-[9px] sm:text-[10px]">Renovate • Design</div>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-6 text-[17px] text-charcoal">
+                <a href="#portfolio" class="hover:text-amber transition-colors whitespace-nowrap">ผลงาน</a>
+                <a href="#estimator" class="hover:text-amber transition-colors whitespace-nowrap">ประเมินราคา</a>
+                <a href="#process" class="hover:text-amber transition-colors whitespace-nowrap">ขั้นตอนการทำงาน</a>
+                <a href="#comments" class="hover:text-amber transition-colors whitespace-nowrap">รีวิวลูกค้า</a>
+                <a href="#contact" class="hover:text-amber transition-colors whitespace-nowrap">ติดต่อเรา</a>
+                <button onclick="handleOwnerNavClick()" title="เข้าสู่ระบบเจ้าของระบบ" aria-label="เข้าสู่ระบบเจ้าของระบบ" class="ml-1 p-1.5 text-stone/40 hover:text-stone transition-colors rounded-sm leading-none">
+                    <span id="owner-nav-text" class="inline-flex items-center justify-center"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18"></path><path d="M6 10l1.5-5.5a1 1 0 0 1 1-.7h7a1 1 0 0 1 1 .7L18 10"></path><circle cx="8" cy="16" r="2.5"></circle><circle cx="16" cy="16" r="2.5"></circle><path d="M10.5 16h3"></path></svg></span>
+                </button>
+            </nav>
+
+            <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-navy" aria-label="เปิดเมนู">
+                <svg id="menu-open-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+                <svg id="menu-close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden border-t border-line bg-paper px-5 py-4 space-y-3 text-[18px]">
+            <a href="#portfolio" onclick="toggleMobileMenu()" class="block py-1 hover:text-amber">ผลงาน</a>
+            <a href="#estimator" onclick="toggleMobileMenu()" class="block py-1 hover:text-amber">ประเมินราคา</a>
+            <a href="#process" onclick="toggleMobileMenu()" class="block py-1 hover:text-amber">ขั้นตอนการทำงาน</a>
+            <a href="#comments" onclick="toggleMobileMenu()" class="block py-1 hover:text-amber">รีวิวลูกค้า</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block py-1 hover:text-amber">ติดต่อเรา</a>
+            <button onclick="toggleMobileMenu(); handleOwnerNavClick();" title="เข้าสู่ระบบเจ้าของระบบ" aria-label="เข้าสู่ระบบเจ้าของระบบ" class="w-full text-left pt-2 border-t border-line text-stone/40 hover:text-stone">
+                <span id="owner-nav-text-mobile" class="inline-flex items-center gap-1.5 text-[14px]"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18"></path><path d="M6 10l1.5-5.5a1 1 0 0 1 1-.7h7a1 1 0 0 1 1 .7L18 10"></path><circle cx="8" cy="16" r="2.5"></circle><circle cx="16" cy="16" r="2.5"></circle><path d="M10.5 16h3"></path></svg></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== Hero Section ==================== -->
+    <section id="home" class="border-b border-line">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-20 lg:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                <div class="lg:col-span-6 space-y-7">
+                    <div class="text-[16px] tracking-wide text-amber font-semibold leading-relaxed">
+                        รับออกแบบภาพ 3D • ก่อสร้าง • รีโนเวตอาคารพาณิชย์และบ้านพักอาศัย
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-[50px] font-semibold text-navy">
+                        เปลี่ยนอาคารเก่า<br>
+                        ให้เป็นพื้นที่อยู่อาศัยและธุรกิจที่สมบูรณ์แบบ
+                    </h1>
+                    <p class="text-[19px] text-stone leading-[1.8] max-w-xl font-normal">
+                        ทีมงานสถาปนิกและวิศวกรประจำของ Change at Home ดูแลครบทุกขั้นตอนตั้งแต่งานสำรวจโครงสร้างเดิม ออกแบบภาพจำลอง 3 มิติ จนถึงส่งมอบงานจริง พร้อมตาราง BOQ แยกค่าวัสดุและค่าแรงชัดเจนก่อนเริ่มงาน
+                    </p>
+                    <div class="pt-4 flex flex-wrap items-center gap-4">
+                        <a href="#portfolio" class="inline-flex items-center justify-center px-8 py-3 bg-navy text-paper text-[18px] font-medium hover:bg-amber transition-colors rounded-sm whitespace-nowrap">
+                            ชมผลงานที่ผ่านมา
+                        </a>
+                        <a href="#estimator" class="inline-flex items-center justify-center px-8 py-3 border border-navy text-navy text-[18px] font-medium hover:border-amber hover:text-amber transition-colors rounded-sm whitespace-nowrap">
+                            ลองประเมินงบเบื้องต้น
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6">
+                    <div class="relative bg-sand/70 border border-line p-6 sm:p-10 rounded-sm flex flex-col items-center justify-center gap-5">
+                        <div id="hero-logo-mark" class="w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 flex items-center justify-center"></div>
+                        <div class="text-center space-y-2">
+                            <div class="brand-wordmark text-xl sm:text-2xl tracking-[0.1em]">Change at Home</div>
+                            <div class="brand-subtitle text-[11px] sm:text-xs">Renovate • Design</div>
+                        </div>
+                        <p class="text-[16px] text-stone text-center leading-[1.75] max-w-sm">
+                            ความเชี่ยวชาญในการแปลงโฉมอาคารพาณิชย์ 3 ชั้นและบ้านพักอาศัยเก่าให้ร่วมสมัยและใช้งานได้จริง
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== Trust Strip ==================== -->
+    <section class="border-b border-line bg-paper">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-10">
+            <div class="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-line">
+                <div class="py-4 md:py-0 md:pr-8">
+                    <div class="trust-editable text-4xl sm:text-5xl text-navy font-bold">14<span class="text-amber">+</span></div>
+                    <div class="trust-editable text-[17px] text-stone mt-1">ปีประสบการณ์งานรีโนเวตและก่อสร้าง</div>
+                </div>
+                <div class="py-4 md:py-0 md:px-8">
+                    <div class="trust-editable text-4xl sm:text-5xl text-navy font-bold">95</div>
+                    <div class="trust-editable text-[17px] text-stone mt-1">โครงการที่ออกแบบและส่งมอบแล้ว</div>
+                </div>
+                <div class="py-4 md:py-0 md:px-8">
+                    <div class="trust-editable text-4xl sm:text-5xl text-navy font-bold">6</div>
+                    <div class="trust-editable text-[17px] text-stone mt-1">ทีมช่างประจำและวิศวกรควบคุมงาน</div>
+                </div>
+                <div class="py-4 md:py-0 md:pl-8">
+                    <div class="trust-editable text-4xl sm:text-5xl text-navy font-bold">100<span class="text-amber text-3xl">%</span></div>
+                    <div class="trust-editable text-[17px] text-stone mt-1">แจกแจงรายการ BOQ โปร่งใสก่อนเริ่มงาน</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== Portfolio Section ==================== -->
+    <section id="portfolio" class="border-b border-line py-20 lg:py-24">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div class="space-y-2">
+                    <div class="text-[16px] text-amber font-semibold">ผลงานของเรา</div>
+                    <h2 class="text-3xl sm:text-4xl font-semibold text-navy">โครงการที่ผ่านมา</h2>
+                </div>
+                <button id="portfolio-add-btn" onclick="openProjectFormModal()" class="hidden items-center gap-2 px-6 py-2.5 bg-amber text-paper text-[17px] font-medium rounded-sm hover:bg-amber-dark transition-colors whitespace-nowrap">
+                    <span>+ เพิ่มผลงานใหม่</span>
+                </button>
+            </div>
+
+            <div class="flex flex-wrap gap-x-6 gap-y-3 border-b border-line mb-12 text-[18px]" id="filter-tabs">
+                <button data-filter="ทั้งหมด" onclick="filterProjects('ทั้งหมด')" class="filter-tab py-2.5 px-3 border-b-2 transition-colors tab-active font-semibold whitespace-nowrap">ทั้งหมด</button>
+                <button data-filter="อาคารพาณิชย์/รีโนเวต" onclick="filterProjects('อาคารพาณิชย์/รีโนเวต')" class="filter-tab py-2.5 px-3 border-b-2 border-transparent text-stone hover:text-navy transition-colors whitespace-nowrap">อาคารพาณิชย์/รีโนเวต</button>
+                <button data-filter="บ้านพักอาศัย" onclick="filterProjects('บ้านพักอาศัย')" class="filter-tab py-2.5 px-3 border-b-2 border-transparent text-stone hover:text-navy transition-colors whitespace-nowrap">บ้านพักอาศัย</button>
+                <button data-filter="ต่อเติม/ตกแต่งภายใน" onclick="filterProjects('ต่อเติม/ตกแต่งภายใน')" class="filter-tab py-2.5 px-3 border-b-2 border-transparent text-stone hover:text-navy transition-colors whitespace-nowrap">ต่อเติม/ตกแต่งภายใน</button>
+            </div>
+
+            <div id="portfolio-loading" class="py-16 flex flex-col items-center justify-center text-center text-stone text-[18px] hidden">
+                <img src="Gemini_Generated_Gif_61558b7b99954c57_2.gif"
+                     onerror="this.style.display='none';"
+                     alt="กำลังโหลดรายการผลงาน"
+                     class="w-32 h-32 object-contain mb-3 gif-transparent">
+                <span>กำลังโหลดรายการผลงาน...</span>
+            </div>
+
+            <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12"></div>
+
+            <div id="portfolio-empty" class="hidden py-20 text-center border border-line bg-sand/40">
+                <p class="text-navy font-medium text-[20px]">ยังไม่มีผลงานในหมวดหมู่นี้</p>
+                <p class="text-stone text-[17px] mt-1">เลือกชมหมวดหมู่อื่นเพื่อดูโครงการที่ผ่านมาของ Change at Home</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== Interactive Cost Estimator ==================== -->
+    <section id="estimator" class="border-b border-line py-20 lg:py-24 bg-sand/40">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14">
+                <div class="max-w-2xl space-y-3">
+                    <div class="text-[16px] text-amber font-semibold">ประเมินงบเบื้องต้น</div>
+                    <h2 class="text-3xl sm:text-4xl font-semibold text-navy">คำนวณกรอบงบประมาณ</h2>
+                    <p class="text-stone text-[19px] leading-[1.75]">
+                        เลือกประเภทงาน เกรดวัสดุ พื้นที่ใช้สอย และเจาะลึกหมวดหมู่โซนต่าง ๆ เช่น ห้องน้ำ ห้องครัว ห้องนั่งเล่น งานโครงสร้าง และสวน เพื่อดูราคาประเมินเบื้องต้น
+                    </p>
+                </div>
+                <button id="estimator-admin-price-btn" onclick="openPriceSettingsModal()" class="hidden px-5 py-2.5 border border-navy text-navy hover:bg-navy hover:text-paper text-[16px] rounded-sm transition-colors whitespace-nowrap">
+                    แก้ไขเรทราคา &amp; หมวดหมู่
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+                <div class="lg:col-span-7 space-y-9">
+                    <div class="border-t border-line pt-6">
+                        <div class="text-[19px] font-semibold text-navy mb-4">1. ประเภทงาน</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="est-type" value="commercial" checked="" onchange="calculateEstimate(true)" class="peer sr-only">
+                                <div class="px-4 py-3 text-center text-[17px] border border-line bg-paper text-stone peer-checked:border-navy peer-checked:text-navy peer-checked:font-semibold transition-colors rounded-sm">
+                                    อาคารพาณิชย์/รีโนเวต
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="est-type" value="house" onchange="calculateEstimate(true)" class="peer sr-only">
+                                <div class="px-4 py-3 text-center text-[17px] border border-line bg-paper text-stone peer-checked:border-navy peer-checked:text-navy peer-checked:font-semibold transition-colors rounded-sm">
+                                    บ้านพักอาศัย
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="est-type" value="extension" onchange="calculateEstimate(true)" class="peer sr-only">
+                                <div class="px-4 py-3 text-center text-[17px] border border-line bg-paper text-stone peer-checked:border-navy peer-checked:text-navy peer-checked:font-semibold transition-colors rounded-sm">
+                                    ต่อเติม/ตกแต่งภายใน
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-line pt-6">
+                        <div class="text-[19px] font-semibold text-navy mb-4">2. เกรดวัสดุ</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="est-grade" value="standard" onchange="calculateEstimate(true)" class="peer sr-only">
+                                <div class="p-4 border border-line bg-paper text-stone peer-checked:border-navy peer-checked:text-navy transition-colors rounded-sm">
+                                    <div class="font-semibold text-[18px]">Standard</div>
+                                    <div class="text-[15px] text-stone mt-0.5">วัสดุทนทาน คุ้มค่างบประมาณ</div>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="est-grade" value="premium" checked="" onchange="calculateEstimate(true)" class="peer sr-only">
+                                <div class="p-4 border border-line bg-paper text-stone peer-checked:border-amber peer-checked:text-navy transition-colors rounded-sm">
+                                    <div class="font-semibold text-[18px]">Premium</div>
+                                    <div class="text-[15px] text-stone mt-0.5">ดีไซน์ร่วมสมัย เก็บงานละเอียด</div>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="est-grade" value="luxury" onchange="calculateEstimate(true)" class="peer sr-only">
+                                <div class="p-4 border border-line bg-paper text-stone peer-checked:border-navy peer-checked:text-navy transition-colors rounded-sm">
+                                    <div class="font-semibold text-[18px]">Luxury</div>
+                                    <div class="text-[15px] text-stone mt-0.5">วัสดุนำเข้าและงานไม้จริง</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-line pt-6">
+                        <div class="flex items-center justify-between mb-5">
+                            <label for="est-area-input" class="text-[19px] font-semibold text-navy">3. พื้นที่ใช้สอย (ตารางเมตร)</label>
+                            <div class="flex items-center gap-2 border-b border-navy pb-1">
+                                <input type="number" id="est-area-input" min="20" max="1500" value="180" oninput="syncAreaInput(this.value)" class="w-20 text-right bg-transparent text-[22px] font-semibold text-navy focus:outline-none">
+                                <span class="text-[17px] text-stone">ตร.ม.</span>
+                            </div>
+                        </div>
+                        <input type="range" id="est-area-slider" min="20" max="800" step="5" value="180" oninput="syncAreaSlider(this.value)">
+                        <div class="flex justify-between text-[15px] text-stone mt-2">
+                            <span>20 ตร.ม.</span>
+                            <span>200 ตร.ม.</span>
+                            <span>500 ตร.ม.</span>
+                            <span>800 ตร.ม.</span>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-line pt-6">
+                        <div class="flex items-baseline justify-between mb-3">
+                            <label for="est-category-dropdown" class="text-[19px] font-semibold text-navy">4. เลือกหมวดหมู่ / โซนงานเพิ่มเติม</label>
+                            <span class="text-[14px] text-stone">เลือกได้มากกว่า 1 รายการ</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <select id="est-category-dropdown" onchange="addSelectedEstCategory(this.value)" class="flex-1 bg-paper border border-line focus:border-navy px-4 py-3 text-[17px] text-charcoal rounded-sm focus:outline-none">
+                                <option value="">-- เลือกหมวดหมู่ / โซนงาน --</option>
+                            </select>
+                        </div>
+                        <div id="est-selected-tags" class="flex flex-wrap gap-2 mt-3"></div>
+                    </div>
+                </div>
+
+                <div class="relative lg:col-span-5 bg-paper border border-line p-7 sm:p-9 rounded-sm overflow-hidden">
+                    <div id="engineer-loader" class="hidden absolute inset-0 z-20 bg-paper/95 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center">
+                        <img id="engineer-gif"
+                             src="Gemini_Generated_Gif_61558b7b99954c57_2.gif"
+                             onerror="this.style.display='none'; document.getElementById('engineer-svg-fallback').classList.remove('hidden');"
+                             alt="น้องวิศวกร 3D กำลังทำงาน"
+                             class="w-40 h-40 object-contain mb-3 drop-shadow-md gif-transparent">
+                        <div id="engineer-svg-fallback" class="hidden mb-3 flex flex-col items-center">
+                            <div class="w-12 h-12 rounded-full border-4 border-line border-t-amber animate-spin mb-2"></div>
+                            <span class="text-[14px] text-stone">วางไฟล์ Gemini_Generated_Gif_61558b7b99954c57_2.gif ข้าง index.html เพื่อแสดงการ์ตูน 3D</span>
+                        </div>
+                        <div id="engineer-msg" class="text-[19px] font-semibold text-navy">รอสักครู่นะครับ ขณะนี้กำลังคำนวณงบประมาณให้ครับ...</div>
+                        <div class="text-[15px] text-stone mt-1">Change at Home กำลังจัดหมวดหมู่ BOQ</div>
+                    </div>
+
+                    <div class="flex items-baseline justify-between border-b border-navy/20 pb-3 mb-5">
+                        <span class="text-[17px] text-navy font-semibold">สรุปราคาประเมินเบื้องต้น</span>
+                        <span id="est-rate-label" class="text-[15px] text-amber font-semibold">~14,500 บาท / ตร.ม.</span>
+                    </div>
+
+                    <div class="mb-6">
+                        <div class="text-[16px] text-stone mb-1">ช่วงงบประมาณโดยประมาณ</div>
+                        <div id="est-range" class="text-3xl sm:text-4xl font-bold text-navy tracking-tight">2,450,000 — 2,930,000</div>
+                        <div class="text-[16px] text-stone mt-1">บาท (รวมค่าวัสดุและค่าแรงเบื้องต้น)</div>
+                        <div id="est-addon-note" class="text-[15px] text-stone mt-2 leading-relaxed"></div>
+                    </div>
+
+                    <div class="border-t border-line pt-5 mb-7 space-y-4">
+                        <div class="text-[17px] font-semibold text-navy">สัดส่วนงบประมาณแยกตามหมวดงาน</div>
+                        <div>
+                            <div class="flex justify-between text-[16px] mb-1">
+                                <span class="text-stone">งานรื้อถอนและโครงสร้าง (38%)</span>
+                                <span id="bk-struct" class="font-semibold text-navy">~1,010,952 บาท</span>
+                            </div>
+                            <div class="w-full h-2 bg-sand overflow-hidden"><div class="h-full bg-navy" style="width: 38%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-[16px] mb-1">
+                                <span class="text-stone">งานสถาปัตยกรรมและตกแต่ง (34%)</span>
+                                <span id="bk-arch" class="font-semibold text-navy">~904,536 บาท</span>
+                            </div>
+                            <div class="w-full h-2 bg-sand overflow-hidden"><div class="h-full bg-amber" style="width: 34%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-[16px] mb-1">
+                                <span class="text-stone">งานระบบไฟฟ้า-ประปา (16%)</span>
+                                <span id="bk-mep" class="font-semibold text-navy">~425,664 บาท</span>
+                            </div>
+                            <div class="w-full h-2 bg-sand overflow-hidden"><div class="h-full bg-stone" style="width: 16%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-[16px] mb-1">
+                                <span class="text-stone">งานดำเนินการและควบคุมงาน (12%)</span>
+                                <span id="bk-ops" class="font-semibold text-navy">~319,248 บาท</span>
+                            </div>
+                            <div class="w-full h-2 bg-sand overflow-hidden"><div class="h-full bg-line" style="width: 12%"></div></div>
+                        </div>
+                    </div>
+
+                    <p class="text-[15px] text-stone leading-relaxed mb-6">
+                        หมายเหตุ: ตัวเลขนี้เป็นราคาประเมินเบื้องต้นเท่านั้น งบประมาณจริงจะสรุปในเอกสาร BOQ หลังทีมงานสำรวจหน้างานและตรวจสอบแบบก่อสร้างแล้ว
+                    </p>
+
+                    <button onclick="sendEstimateToContact()" class="w-full py-3.5 bg-navy text-paper text-[18px] font-medium hover:bg-amber transition-colors rounded-sm">
+                        ส่งข้อมูลขอใบเสนอราคาจริง
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== Workflow / Process Section ==================== -->
+    <section id="process" class="border-b border-line py-20 lg:py-24">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+            <div class="max-w-xl mb-14 space-y-2">
+                <div class="text-[16px] text-amber font-semibold">ขั้นตอนการทำงาน</div>
+                <h2 class="text-3xl sm:text-4xl font-semibold text-navy">ทำงานเป็นระบบ โปร่งใส</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+                <div class="border-t border-navy/25 pt-5">
+                    <div class="text-3xl font-bold text-amber mb-2">01</div>
+                    <h3 class="text-[22px] font-semibold text-navy mb-2">สำรวจหน้างาน</h3>
+                    <p class="text-stone text-[17px] leading-relaxed">ตรวจสอบสภาพโครงสร้างเดิม ระยะพื้นที่ ความต้องการใช้งาน และกำหนดกรอบงบประมาณร่วมกัน</p>
+                </div>
+                <div class="border-t border-navy/25 pt-5">
+                    <div class="text-3xl font-bold text-amber mb-2">02</div>
+                    <h3 class="text-[22px] font-semibold text-navy mb-2">ออกแบบ 3D &amp; แปลน</h3>
+                    <p class="text-stone text-[17px] leading-relaxed">จัดทำภาพจำลอง 3 มิติ และแบบก่อสร้าง เพื่อให้เห็นหน้าตาอาคารหลังรีโนเวตชัดเจนก่อนเริ่มงาน</p>
+                </div>
+                <div class="border-t border-navy/25 pt-5">
+                    <div class="text-3xl font-bold text-amber mb-2">03</div>
+                    <h3 class="text-[22px] font-semibold text-navy mb-2">เสนอราคา BOQ</h3>
+                    <p class="text-stone text-[17px] leading-relaxed">แจกแจงปริมาณงาน ค่าวัสดุ และค่าแรงแยกหมวดอย่างโปร่งใส พร้อมทำสัญญาและแผนงานก่อสร้าง</p>
+                </div>
+                <div class="border-t border-navy/25 pt-5">
+                    <div class="text-3xl font-bold text-amber mb-2">04</div>
+                    <h3 class="text-[22px] font-semibold text-navy mb-2">ก่อสร้าง &amp; ส่งมอบ</h3>
+                    <p class="text-stone text-[17px] leading-relaxed">ควบคุมงานโดยวิศวกรและทีมช่างประจำ รายงานความคืบหน้าทุกสัปดาห์จนส่งมอบงานสมบูรณ์</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== Customer Comments / Reviews Section ==================== -->
+    <section id="comments" class="border-b border-line py-20 lg:py-24 bg-paper">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div class="space-y-2">
+                    <div class="text-[16px] text-amber font-semibold">เสียงตอบรับจากลูกค้า</div>
+                    <h2 class="text-3xl sm:text-4xl font-semibold text-navy">ความคิดเห็นและรีวิวจากเจ้าของโครงการ</h2>
+                </div>
+                <div id="comments-summary" class="text-[17px] text-stone">
+                    ทั้งหมด <span id="comments-count" class="font-semibold text-navy">0</span> ความคิดเห็น
+                </div>
+            </div>
+
+            <!-- List of Comments -->
+            <div id="comments-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 mb-14"></div>
+
+            <!-- Add Comment Form -->
+            <div class="max-w-3xl bg-sand/50 border border-line p-7 sm:p-9 rounded-sm">
+                <h3 class="text-[22px] font-semibold text-navy mb-2">ร่วมแบ่งปันความประทับใจ</h3>
+                <p class="text-[16px] text-stone mb-6">หากคุณเคยใช้บริการออกแบบ ก่อสร้าง หรือรีโนเวตกับ Change at Home สามารถฝากความคิดเห็นไว้ได้เลยครับ</p>
+
+                <form id="comment-form" onsubmit="handleCommentSubmit(event)" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-[16px] text-stone mb-1.5">ชื่อของคุณ *</label>
+                            <input type="text" id="c-name" required placeholder="เช่น คุณสมชาย" class="w-full bg-paper border border-line focus:border-navy px-3.5 py-2 text-[17px] focus:outline-none rounded-sm">
+                        </div>
+                        <div>
+                            <label class="block text-[16px] text-stone mb-1.5">ประเภทงาน / โครงการ</label>
+                            <input type="text" id="c-project" placeholder="เช่น รีโนเวตอาคารพาณิชย์ 3 ชั้น" class="w-full bg-paper border border-line focus:border-navy px-3.5 py-2 text-[17px] focus:outline-none rounded-sm">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[16px] text-stone mb-1.5">คะแนนความพึงพอใจ</label>
+                        <div class="flex items-center gap-2" id="star-selector">
+                            <button type="button" data-star="1" onclick="setCommentRating(1)" class="star-btn text-2xl text-amber">★</button>
+                            <button type="button" data-star="2" onclick="setCommentRating(2)" class="star-btn text-2xl text-amber">★</button>
+                            <button type="button" data-star="3" onclick="setCommentRating(3)" class="star-btn text-2xl text-amber">★</button>
+                            <button type="button" data-star="4" onclick="setCommentRating(4)" class="star-btn text-2xl text-amber">★</button>
+                            <button type="button" data-star="5" onclick="setCommentRating(5)" class="star-btn text-2xl text-amber">★</button>
+                            <span id="star-label" class="text-[15px] text-stone ml-2">5 / 5 ดาว</span>
+                        </div>
+                        <input type="hidden" id="c-rating" value="5">
+                    </div>
+
+                    <div>
+                        <label class="block text-[16px] text-stone mb-1.5">ข้อความความคิดเห็น *</label>
+                        <textarea id="c-text" rows="3" required placeholder="เล่าประสบการณ์การทำงานกับทีมงาน..." class="w-full bg-paper border border-line focus:border-navy p-3.5 text-[17px] focus:outline-none rounded-sm"></textarea>
+                    </div>
+
+                    <button type="submit" class="px-8 py-2.5 bg-navy text-paper text-[17px] font-medium hover:bg-amber transition-colors rounded-sm">
+                        ส่งความคิดเห็น
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== Contact & Inquiry Section ==================== -->
+    <section id="contact" class="py-20 lg:py-24 bg-sand/30">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+                <div class="lg:col-span-5 space-y-7">
+                    <div>
+                        <div class="text-[15px] text-amber font-semibold mb-1">ติดต่อเรา</div>
+                        <h2 class="text-3xl sm:text-4xl font-semibold text-navy">นัดหมายพูดคุยหรือสำรวจหน้างาน</h2>
+                        <p class="text-stone text-[19px] mt-2 leading-relaxed">
+                            ส่งรายละเอียดอาคารหรือแบบร่างเบื้องต้นเพื่อให้ทีมงาน Change at Home ประเมินงบประมาณและให้คำปรึกษาได้ครับ
+                        </p>
+                    </div>
+                    <div class="space-y-4 border-t border-line pt-6 text-[18px]">
+                        <div>
+                            <div class="text-stone text-[15px]">โทรศัพท์</div>
+                            <div class="contact-editable text-navy font-semibold">02-114-8920 / 081-945-2310</div>
+                        </div>
+                        <div>
+                            <div class="text-stone text-[15px]">อีเมล</div>
+                            <div class="contact-editable text-navy font-semibold">hello@changeathome.co.th</div>
+                        </div>
+                        <div>
+                            <div class="text-stone text-[15px]">ที่ตั้งสำนักงาน</div>
+                            <div class="contact-editable text-charcoal leading-relaxed">182 ซอยลาดพร้าว 71 แขวงสะพานสอง เขตวังทองหลาง กรุงเทพฯ 10310</div>
+                        </div>
+                        <div>
+                            <div class="text-stone text-[15px]">เวลาทำการ</div>
+                            <div class="contact-editable text-charcoal">จันทร์ – เสาร์ เวลา 09:00 – 18:00 น.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-6 bg-paper border border-line p-7 sm:p-9 rounded-sm">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-[17px] text-stone mb-1.5">ชื่อ - นามสกุล *</label>
+                                <input type="text" id="contact-name" required="" placeholder="คุณ..." class="w-full bg-transparent border-b border-line focus:border-navy py-2 text-[18px] text-charcoal focus:outline-none transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-[17px] text-stone mb-1.5">เบอร์โทรศัพท์ติดต่อ *</label>
+                                <input type="tel" id="contact-phone" required="" placeholder="08X-XXX-XXXX" class="w-full bg-transparent border-b border-line focus:border-navy py-2 text-[18px] text-charcoal focus:outline-none transition-colors">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[17px] text-stone mb-1.5">รายละเอียดโครงการ / ข้อมูลจากการประเมิน</label>
+                            <textarea id="contact-message" rows="6" placeholder="ระบุสถานที่ พื้นที่โดยประมาณ หรือช่วงเวลาที่สะดวกให้ติดต่อกลับ..." class="w-full bg-transparent border border-line focus:border-navy p-3.5 text-[18px] text-charcoal focus:outline-none transition-colors rounded-sm"></textarea>
+                        </div>
+                        <button type="submit" class="px-9 py-3 bg-navy text-paper text-[18px] font-medium hover:bg-amber transition-colors rounded-sm">
+                            ส่งข้อความติดต่อ
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== Footer ==================== -->
+    <footer class="border-t border-line bg-paper py-10">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[16px] text-stone">
+            <div class="flex items-center gap-3">
+                <div id="footer-logo-mark" class="w-11 h-11 flex items-center justify-center shrink-0"></div>
+                <div>
+                    <span class="brand-wordmark text-[14px] mr-2">Change at Home</span>
+                    <span class="text-stone">ออกแบบ ก่อสร้าง และรีโนเวต</span>
+                </div>
+            </div>
+            <div>© 2026 Change at Home สงวนลิขสิทธิ์</div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL 1: Project Detail Modal ==================== -->
+    <div id="detail-modal" class="fixed inset-0 z-[80] hidden modal-backdrop flex items-center justify-center p-2 sm:p-6">
+        <div class="bg-paper border border-line w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden rounded-sm">
+            <div class="px-6 sm:px-9 py-5 border-b border-line flex items-start justify-between gap-4 shrink-0">
+                <div>
+                    <div class="text-[15px] text-amber font-semibold mb-0.5" id="d-category">หมวดหมู่</div>
+                    <h3 id="d-title" class="text-2xl sm:text-3xl font-semibold text-navy leading-snug">ชื่อโครงการ</h3>
+                </div>
+                <button onclick="closeDetailModal()" class="p-1.5 text-stone hover:text-navy" aria-label="ปิดหน้าต่าง">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <div class="px-6 sm:px-9 flex gap-4 sm:gap-7 border-b border-line overflow-x-auto text-[18px] shrink-0 bg-sand/30">
+                <button onclick="switchDetailTab('info')" id="dtab-info" class="dtab-btn py-3.5 px-2 border-b-2 tab-active whitespace-nowrap font-semibold">รายละเอียดงาน</button>
+                <button onclick="switchDetailTab('gallery')" id="dtab-gallery" class="dtab-btn py-3.5 px-2 border-b-2 border-transparent text-stone hover:text-navy whitespace-nowrap">รูปถ่าย &amp; งาน 3D</button>
+                <button onclick="switchDetailTab('video')" id="dtab-video" class="dtab-btn py-3.5 px-2 border-b-2 border-transparent text-stone hover:text-navy whitespace-nowrap">วิดีโอ YouTube</button>
+                <button onclick="switchDetailTab('boq')" id="dtab-boq" class="dtab-btn py-3.5 px-2 border-b-2 border-transparent text-stone hover:text-navy whitespace-nowrap">ตาราง BOQ</button>
+            </div>
+
+            <div class="p-6 sm:p-9 overflow-y-auto flex-1">
+                <div id="dpanel-info" class="space-y-8">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 border-b border-line pb-6 text-[18px]">
+                        <div><div class="text-[15px] text-stone mb-0.5">สถานที่ตั้ง</div><div id="d-location" class="font-semibold text-navy">-</div></div>
+                        <div><div class="text-[15px] text-stone mb-0.5">พื้นที่ใช้สอย</div><div id="d-area" class="font-semibold text-navy">-</div></div>
+                        <div><div class="text-[15px] text-stone mb-0.5">ระยะเวลาดำเนินงาน</div><div id="d-duration" class="font-semibold text-navy">-</div></div>
+                        <div><div class="text-[15px] text-stone mb-0.5">งบประมาณโดยประมาณ</div><div id="d-budget" class="font-semibold text-amber">-</div></div>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                        <div class="lg:col-span-6">
+                            <h4 class="text-[19px] font-semibold text-navy mb-2">ขอบเขตงานและสรุปรายละเอียด</h4>
+                            <p id="d-description" class="text-[18px] text-stone leading-relaxed whitespace-pre-line"></p>
+                        </div>
+                        <div class="lg:col-span-6">
+                            <div class="aspect-[4/3] w-full overflow-hidden bg-sand">
+                                <img id="d-cover" src="" alt="ภาพปกโครงการ" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="dpanel-gallery" class="hidden space-y-6">
+                    <div class="flex flex-wrap gap-6 border-b border-line pb-3 text-[17px]">
+                        <button onclick="filterGallery('ทั้งหมด')" class="gal-filter font-semibold text-navy border-b border-amber pb-1">ทั้งหมด</button>
+                        <button onclick="filterGallery('Before')" class="gal-filter text-stone hover:text-navy pb-1">ก่อนรีโนเวต (Before)</button>
+                        <button onclick="filterGallery('After')" class="gal-filter text-stone hover:text-navy pb-1">หลังรีโนเวต (After)</button>
+                        <button onclick="filterGallery('3D')" class="gal-filter text-stone hover:text-navy pb-1">ภาพจำลอง 3D</button>
+                    </div>
+                    <div id="d-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-6"></div>
+                </div>
+
+                <div id="dpanel-video" class="hidden">
+                    <div id="d-video-container" class="w-full"></div>
+                </div>
+
+                <div id="dpanel-boq" class="hidden space-y-6">
+                    <div class="flex flex-wrap items-baseline justify-between gap-4">
+                        <div class="space-y-1">
+                            <h4 class="text-[21px] font-semibold text-navy">ตารางแสดงปริมาณงานและราคา (BOQ)</h4>
+                            <p class="text-[16px] text-stone">แยกค่าวัสดุและค่าแรง — ราคาประเมินเบื้องต้น</p>
+                        </div>
+                        <div class="text-[18px] text-navy whitespace-nowrap">
+                            ยอดรวมสุทธิ <span id="d-boq-total-top" class="text-2xl font-bold text-amber mx-1.5">0</span> บาท
+                        </div>
+                    </div>
+
+                    <div id="d-boq-scan-wrap" class="hidden space-y-2 border border-line bg-sand/30 p-4 rounded-sm">
+                        <div class="flex items-center justify-between text-[16px]">
+                            <span class="font-semibold text-navy">เอกสารสแกน BOQ ต้นฉบับ (คาดลายน้ำ Change at Home)</span>
+                            <a id="d-boq-scan-link" href="#" target="_blank" class="text-amber hover:underline">เปิดดูภาพเต็ม</a>
+                        </div>
+                        <div class="relative overflow-hidden border border-line bg-paper">
+                            <img id="d-boq-scan-img" src="" alt="เอกสารสแกน BOQ พร้อมลายน้ำ" class="w-full h-auto max-h-[520px] object-contain mx-auto">
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto border-t border-b border-navy/25">
+                        <table class="boq-table w-full text-[17px] text-left min-w-[760px]">
+                            <thead class="border-b border-line text-[16px] text-stone font-semibold bg-sand/40">
+                                <tr>
+                                    <th class="whitespace-nowrap">หมวดงาน</th>
+                                    <th class="min-w-[220px]">รายการ</th>
+                                    <th class="text-right whitespace-nowrap">ปริมาณ</th>
+                                    <th class="text-right whitespace-nowrap">ค่าวัสดุ</th>
+                                    <th class="text-right whitespace-nowrap">ค่าแรง</th>
+                                    <th class="text-right whitespace-nowrap">รวมเงิน (บาท)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="d-boq-tbody" class="divide-y divide-line"></tbody>
+                            <tfoot class="border-t border-navy/30 bg-sand/60 font-semibold text-navy">
+                                <tr>
+                                    <td colspan="5" class="text-right">ยอดรวมราคาประเมินเบื้องต้นทั้งสิ้น</td>
+                                    <td id="d-boq-total-foot" class="text-right text-amber text-[20px] whitespace-nowrap">0</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 2: Owner Login Modal ==================== -->
+    <div id="login-modal" class="fixed inset-0 z-[90] modal-backdrop flex items-center justify-center p-4 hidden">
+        <div class="bg-paper border border-line w-full max-w-sm rounded-sm">
+            <div class="px-6 py-4 border-b border-line flex items-center justify-between">
+                <h3 class="text-[20px] font-semibold text-navy">เข้าสู่ระบบเจ้าของระบบ</h3>
+                <button onclick="closeLoginModal()" class="text-stone hover:text-navy">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <form onsubmit="handleOwnerLogin(event)" class="p-6 space-y-5">
+                <div>
+                    <label class="block text-[17px] text-stone mb-1.5">รหัสผ่าน</label>
+                    <input type="password" id="owner-pw-input" required="" placeholder="กรอกรหัสผ่าน" class="w-full bg-transparent border-b border-line focus:border-navy py-2 text-[18px] text-charcoal focus:outline-none">
+                </div>
+                <div id="login-error" class="hidden text-[15px] text-red-700"></div>
+                <button type="submit" class="w-full py-2.5 bg-navy text-paper text-[18px] font-medium hover:bg-amber transition-colors rounded-sm">ยืนยันเข้าสู่ระบบ</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 3: Brand Settings Modal ==================== -->
+    <div id="brand-modal" class="fixed inset-0 z-[95] hidden modal-backdrop flex items-center justify-center p-4">
+        <div class="bg-paper border border-line w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-sm">
+            <div class="px-6 py-4 border-b border-line flex items-center justify-between sticky top-0 bg-paper z-10">
+                <h3 class="text-[20px] font-semibold text-navy">ตั้งค่าโลโก้แบรนด์ &amp; GIF (Brand Settings)</h3>
+                <button onclick="closeBrandSettingsModal()" class="text-stone hover:text-navy">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="p-6 space-y-6 text-[17px]">
+                <div class="flex items-center gap-4 p-4 bg-sand/60 border border-line">
+                    <div id="brand-preview-box" class="w-16 h-16 flex items-center justify-center shrink-0 bg-paper border border-line p-1"></div>
+                    <div>
+                        <div class="font-semibold text-navy">โลโก้ปัจจุบันของ Change at Home</div>
+                        <div class="text-[15px] text-stone">แสดงผลในส่วนหัว หน้าแรก และส่วนท้ายของเว็บไซต์</div>
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-semibold text-navy mb-2">อัปโหลดไฟล์รูปโลโก้จริง (PNG / WebP / JPG)</label>
+                    <input type="file" id="brand-logo-file" accept="image/*" onchange="handleLogoFileUpload(event)" class="w-full text-[16px] text-stone file:mr-4 file:py-2 file:px-4 file:rounded-sm file:border file:border-navy file:bg-paper file:text-navy file:cursor-pointer hover:file:bg-sand">
+                </div>
+                <div class="pt-4 border-t border-line">
+                    <label class="block font-semibold text-navy mb-2">อัปโหลดไฟล์ GIF การ์ตูนวิศวกร 3D</label>
+                    <div class="flex items-center gap-4 p-3 bg-sand/50 border border-line mb-3 rounded-sm">
+                        <img id="brand-gif-preview" src="Gemini_Generated_Gif_61558b7b99954c57_2.gif" onerror="this.style.opacity='0.35';" alt="ตัวอย่าง GIF วิศวกร" class="w-16 h-16 object-contain p-1 shrink-0 gif-transparent">
+                        <div class="text-[14px] text-stone">
+                            <div class="font-semibold text-navy">ตัวอย่าง GIF ปัจจุบัน</div>
+                            <div>ระบบพยายามลบพื้นหลังตารางหมากรุก/สีขาวให้อัตโนมัติ (หากยังเหลือขอบ แนะนำใช้ WebP/APNG โปร่งใส)</div>
+                        </div>
+                    </div>
+                    <input type="file" id="brand-gif-file" accept="image/gif,image/webp,image/png" onchange="handleEngineerGifUpload(event)" class="w-full text-[16px] text-stone file:mr-4 file:py-2 file:px-4 file:rounded-sm file:border file:border-navy file:bg-paper file:text-navy file:cursor-pointer hover:file:bg-sand">
+                    <div class="flex items-center gap-4 mt-2 text-[15px]">
+                        <button type="button" onclick="testEngineerLoader()" class="text-amber hover:underline">ทดสอบดูการ์ตูนโหลด</button>
+                        <button type="button" onclick="resetEngineerGif()" class="text-stone hover:text-red-700 hover:underline">คืนค่าไฟล์เริ่มต้น</button>
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-semibold text-navy mb-1.5">หรือวางลิงก์รูปภาพโลโก้ (URL)</label>
+                    <input type="url" id="brand-logo-url" placeholder="https://..." class="w-full bg-transparent border-b border-line focus:border-navy py-2 text-[17px] focus:outline-none">
+                </div>
+                <div class="flex items-center justify-between pt-4 border-t border-line">
+                    <button type="button" onclick="resetLogoToDefaultSvg()" class="text-[16px] text-stone hover:text-red-700">คืนค่าโลโก้ SVG มาตรฐาน</button>
+                    <div class="flex gap-3">
+                        <button type="button" onclick="closeBrandSettingsModal()" class="px-4 py-2 text-stone hover:text-navy">ปิด</button>
+                        <button type="button" onclick="saveBrandLogoUrl()" class="px-6 py-2 bg-navy text-paper font-medium hover:bg-amber transition-colors rounded-sm">บันทึกลิงก์</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 3.2: Price & Category Settings Modal (Admin) ==================== -->
+    <div id="price-modal" class="fixed inset-0 z-[95] hidden modal-backdrop flex items-center justify-center p-3 sm:p-5">
+        <div class="bg-paper border border-line w-full max-w-3xl max-h-[90vh] flex flex-col rounded-sm overflow-hidden">
+            <div class="px-6 py-4 border-b border-line flex items-center justify-between shrink-0">
+                <h3 class="text-[20px] font-semibold text-navy">ตั้งค่าเรทราคา &amp; หมวดหมู่ (ห้องน้ำ / ห้องครัว / โครงสร้าง / สวน)</h3>
+                <button onclick="closePriceSettingsModal()" class="text-stone hover:text-navy">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto flex-1 space-y-7 text-[16px]">
+                <div>
+                    <h4 class="text-[18px] font-semibold text-navy mb-3">1. เรทราคาหลัก (บาท / ตารางเมตร)</h4>
+                    <div class="overflow-x-auto border border-line rounded-sm">
+                        <table class="w-full text-left">
+                            <thead class="bg-sand/60 border-b border-line text-stone">
+                                <tr>
+                                    <th class="py-2.5 px-3">ประเภทงาน</th>
+                                    <th class="py-2.5 px-3 text-right">Standard</th>
+                                    <th class="py-2.5 px-3 text-right">Premium</th>
+                                    <th class="py-2.5 px-3 text-right">Luxury</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-line">
+                                <tr>
+                                    <td class="py-2.5 px-3 font-medium text-navy">อาคารพาณิชย์/รีโนเวต</td>
+                                    <td class="py-2 px-3"><input type="number" id="pr-commercial-standard" class="w-28 ml-auto block text-right border-b border-line focus:border-navy bg-transparent py-1 focus:outline-none"></td>
+                                    <td class="py-2 px-3"><input type="number" id="pr-commercial-premium" class="w-28 ml-auto block text-right border-b border-line focus:border-navy bg-transparent py-1 focus:outline-none"></td>
+                                    <td class="py-2 px-3"><input type="number" id="pr-commercial-luxury" class="w-28 ml-auto block text-right border-b border-line focus:border-navy bg-transparent py-1 focus:outline-none"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-medium text-navy">บ้านพักอาศัย</td>
+                                    <td class="py-2 px-3"><input type="number" id="pr-house-standard" class="w-28 ml-auto block text-right border-b border-line focus:border-navy bg-transparent py-1 focus:outline-none"></td>
+                                    <td class="py-2 px-3"><input type="number" id="pr-house-premium" class="w-28 ml-auto block text-right border-b border-line focus:border-navy bg-transparent py-1 focus:outline-none"></td>
+                                    <td class="py-2 px-3"><input type="number" id="pr-house-luxury" class="w-28 ml-auto block text-right border-b border-line focus:border-navy bg-transparent py-1 focus:outline-none"></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-medium text-navy">ต่อเติม/ตกแต่งภายใน</td>
+                                    <td class="py-2 px-3"><input type="number" id="pr-extension-standard" class="w-28 ml-auto block text-right border-b border-line focus:border-navy bg-transparent py-1 focus:outline-none"></td>
+                                    <td class="py-2 px-3"><input type="number" id="pr-extension-premium" class="w-28 ml-auto block text-right border-b border-line focus:border-navy bg-transparent py-1 focus:outline-none"></td>
+                                    <td class="py-2 px-3"><input type="number" id="pr-extension-luxury" class="w-28 ml-auto block text-right border-b border-line focus:border-navy bg-transparent py-1 focus:outline-none"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <h4 class="text-[18px] font-semibold text-navy">2. หมวดหมู่โซนงานรายละเอียด (แก้ไขราคาและเพิ่มหมวดหมู่ได้)</h4>
+                        <button type="button" onclick="addPriceCategoryRow()" class="text-[15px] text-amber hover:underline">+ เพิ่มหมวดหมู่</button>
+                    </div>
+                    <p class="text-[14px] text-stone mb-3">เลือกแบบ “เหมา/โซน” (ราคาคงที่) หรือ “ต่อ ตร.ม.” (คูณตามพื้นที่ใช้สอย)</p>
+                    <div id="price-categories-editor" class="space-y-3"></div>
+                </div>
+            </div>
+            <div class="px-6 py-4 border-t border-line flex items-center justify-between bg-sand/30 shrink-0">
+                <button type="button" onclick="resetPriceSettings()" class="text-[15px] text-stone hover:text-red-700 hover:underline">คืนค่าเริ่มต้น</button>
+                <div class="flex gap-3">
+                    <button type="button" onclick="closePriceSettingsModal()" class="px-4 py-2 text-stone hover:text-navy">ยกเลิก</button>
+                    <button type="button" onclick="savePriceSettings()" class="px-6 py-2 bg-navy text-paper font-medium hover:bg-amber transition-colors rounded-sm">บันทึกเรทราคา</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 3.5: LINE Settings Modal ==================== -->
+    <div id="line-modal" class="fixed inset-0 z-[95] hidden modal-backdrop flex items-center justify-center p-4">
+        <div class="bg-paper border border-line w-full max-w-lg rounded-sm overflow-hidden">
+            <div class="px-6 py-4 border-b border-line flex items-center justify-between">
+                <h3 class="text-[20px] font-semibold text-navy">ตั้งค่าการแจ้งเตือนผ่าน LINE</h3>
+                <button onclick="closeLineSettingsModal()" class="text-stone hover:text-navy">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="p-6 space-y-5 text-[17px]">
+                <div>
+                    <label class="block font-semibold text-navy mb-1">LINE Official Account ID (เช่น @changeathome)</label>
+                    <input type="text" id="line-oa-input" placeholder="@yourlineid" class="w-full bg-transparent border-b border-line focus:border-navy py-2 text-[17px] focus:outline-none">
+                </div>
+                <div>
+                    <label class="block font-semibold text-navy mb-1">Webhook URL (ทางเลือก — Google Apps Script)</label>
+                    <input type="url" id="line-webhook-input" placeholder="https://script.google.com/macros/s/..." class="w-full bg-transparent border-b border-line focus:border-navy py-2 text-[17px] focus:outline-none">
+                </div>
+                <div class="flex justify-end gap-3 pt-4 border-t border-line">
+                    <button type="button" onclick="closeLineSettingsModal()" class="px-4 py-2 text-stone hover:text-navy">ยกเลิก</button>
+                    <button type="button" onclick="saveLineSettings()" class="px-6 py-2 bg-navy text-paper font-medium hover:bg-amber transition-colors rounded-sm">บันทึกการตั้งค่า</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 4: Add/Edit Project Form Modal ==================== -->
+    <div id="form-modal" class="fixed inset-0 z-[90] hidden modal-backdrop flex items-center justify-center p-2 sm:p-5">
+        <div class="bg-paper border border-line w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden rounded-sm">
+            <div class="px-6 py-4 border-b border-line flex items-center justify-between shrink-0">
+                <h3 id="form-modal-title" class="text-[22px] font-semibold text-navy">เพิ่มผลงานใหม่</h3>
+                <button onclick="closeProjectFormModal()" class="text-stone hover:text-navy">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <form id="project-form" onsubmit="handleProjectSave(event)" class="p-6 overflow-y-auto flex-1 space-y-7 text-[17px]">
+                <input type="hidden" id="f-id">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div class="sm:col-span-2">
+                        <label class="block text-[16px] text-stone mb-1">ชื่อโครงการ *</label>
+                        <input type="text" id="f-title" required="" class="w-full bg-transparent border-b border-line focus:border-navy py-1.5 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[16px] text-stone mb-1">หมวดหมู่ *</label>
+                        <select id="f-category" required="" class="w-full bg-paper border-b border-line focus:border-navy py-1.5 focus:outline-none">
+                            <option value="อาคารพาณิชย์/รีโนเวต">อาคารพาณิชย์/รีโนเวต</option>
+                            <option value="บ้านพักอาศัย">บ้านพักอาศัย</option>
+                            <option value="ต่อเติม/ตกแต่งภายใน">ต่อเติม/ตกแต่งภายใน</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[16px] text-stone mb-1">สถานที่ตั้ง *</label>
+                        <input type="text" id="f-location" required="" class="w-full bg-transparent border-b border-line focus:border-navy py-1.5 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[16px] text-stone mb-1">พื้นที่ใช้สอย (ตร.ม.) *</label>
+                        <input type="number" id="f-area" required="" min="1" class="w-full bg-transparent border-b border-line focus:border-navy py-1.5 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[16px] text-stone mb-1">ระยะเวลาดำเนินงาน *</label>
+                        <input type="text" id="f-duration" required="" class="w-full bg-transparent border-b border-line focus:border-navy py-1.5 focus:outline-none">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-[16px] text-stone mb-1">ลิงก์รูปปกโครงการ (URL) *</label>
+                        <input type="url" id="f-cover" required="" class="w-full bg-transparent border-b border-line focus:border-navy py-1.5 focus:outline-none">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-[16px] text-stone mb-1">ลิงก์วิดีโอ YouTube (ถ้ามี)</label>
+                        <input type="url" id="f-video" class="w-full bg-transparent border-b border-line focus:border-navy py-1.5 focus:outline-none">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-[16px] text-stone mb-1">ขอบเขตงานและรายละเอียดวัสดุ *</label>
+                        <textarea id="f-description" rows="3" required="" class="w-full bg-transparent border border-line focus:border-navy p-3 focus:outline-none rounded-sm"></textarea>
+                    </div>
+                </div>
+
+                <div class="border-t border-line pt-5">
+                    <div class="flex items-center justify-between mb-3">
+                        <label class="font-semibold text-navy">รูปภาพประกอบ (Before / After / 3D)</label>
+                        <button type="button" onclick="addGalleryRow()" class="text-[16px] text-amber hover:text-amber-dark border-b border-amber pb-0.5">+ เพิ่มรูปภาพ</button>
+                    </div>
+                    <div id="f-gallery-rows" class="space-y-3"></div>
+                </div>
+
+                <div class="border-t border-line pt-5 space-y-5">
+                    <div class="flex items-center justify-between">
+                        <label class="font-semibold text-navy">ตาราง BOQ (แยกค่าวัสดุและค่าแรง)</label>
+                        <button type="button" onclick="addBoqRow()" class="text-[16px] text-amber hover:text-amber-dark border-b border-amber pb-0.5">+ เพิ่มแถวรายการ</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-sand/50 border border-line rounded-sm text-[16px]">
+                        <div class="space-y-2">
+                            <div class="font-semibold text-navy">1. แนบรูปสแกน BOQ (คาดลายน้ำอัตโนมัติ)</div>
+                            <input type="file" id="f-boq-scan-input" accept="image/*" onchange="handleBoqScanUpload(event)" class="w-full text-[15px] text-stone file:mr-3 file:py-1.5 file:px-3 file:rounded-sm file:border file:border-navy file:bg-paper file:text-navy file:cursor-pointer">
+                            <input type="hidden" id="f-boq-scan-data">
+                            <div id="f-boq-scan-preview-wrap" class="hidden flex items-center gap-3 pt-1">
+                                <img id="f-boq-scan-preview" src="" class="h-14 w-auto border border-line bg-paper">
+                                <button type="button" onclick="clearBoqScan()" class="text-red-700 hover:underline text-[15px]">ลบรูปสแกน</button>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="font-semibold text-navy">2. แปลงข้อความ/CSV เป็นรายการ BOQ</div>
+                            <textarea id="f-boq-bulk-text" rows="2" placeholder="วางทีละบรรัด: หมวด, รายการ, ปริมาณ, ค่าวัสดุ, ค่าแรง" class="w-full bg-paper border border-line p-2 text-[15px] focus:outline-none focus:border-navy"></textarea>
+                            <button type="button" onclick="parseBulkBoqToRows()" class="px-4 py-1 bg-navy text-paper text-[15px] rounded-sm hover:bg-amber transition-colors">แปลงเข้าตารางด้านล่าง</button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-[16px] min-w-[700px]">
+                            <thead class="text-stone border-b border-line">
+                                <tr>
+                                    <th class="pb-2 text-left w-36">หมวดงาน</th>
+                                    <th class="pb-2 text-left">รายการ</th>
+                                    <th class="pb-2 text-left w-24">ปริมาณ</th>
+                                    <th class="pb-2 text-right w-24">ค่าวัสดุ</th>
+                                    <th class="pb-2 text-right w-24">ค่าแรง</th>
+                                    <th class="pb-2 text-right w-24">รวมเงิน</th>
+                                    <th class="pb-2 w-10"></th>
+                                </tr>
+                            </thead>
+                            <tbody id="f-boq-rows" class="divide-y divide-line"></tbody>
+                        </table>
+                    </div>
+                    <div class="flex justify-end items-baseline gap-3 mt-4 pt-3 border-t border-line">
+                        <span class="text-stone">ยอดรวมสุทธิ BOQ</span>
+                        <span id="f-boq-grand" class="text-2xl font-bold text-amber">0</span>
+                        <span class="text-stone">บาท</span>
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-4 pt-4 border-t border-line">
+                    <button type="button" onclick="closeProjectFormModal()" class="px-5 py-2.5 text-stone hover:text-navy">ยกเลิก</button>
+                    <button type="submit" class="px-7 py-2.5 bg-navy text-paper font-medium hover:bg-amber transition-colors rounded-sm">บันทึกผลงาน</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== Firebase & App Script ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'changeathome-app';
+        const firebaseConfig = {
+            apiKey: "AIzaSyBXo5mtGSQN5grErcy5vG7H7foAvbNo_YQ",
+            authDomain: "change-at-home-web.firebaseapp.com",
+            projectId: "change-at-home-web",
+            storageBucket: "change-at-home-web.firebasestorage.app",
+            messagingSenderId: "572169847764",
+            appId: "1:572169847764:web:0b7210861443e3964c0c41",
+            measurementId: "G-0MD6GQSX53"
+        };
+        const LOCAL_STORAGE_KEY = 'change_at_home_portfolio_v1';
+        const COMMENTS_STORAGE_KEY = 'change_at_home_comments_v1';
+        const LOGO_STORAGE_KEY = 'change_at_home_custom_logo_v1';
+        const GIF_STORAGE_KEY = 'change_at_home_custom_gif_v1';
+        const TEXT_STORAGE_KEY = 'change_at_home_custom_texts_v1';
+        const LINE_CONFIG_KEY = 'change_at_home_line_config_v1';
+        const PRICE_CONFIG_KEY = 'change_at_home_price_config_v1';
+
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let useFirestore = false;
+
+        let projects = [];
+        let comments = [];
+        let activeCategory = 'ทั้งหมด';
+        let isOwner = false;
+        let isTextEditMode = false;
+        let activeProject = null;
+        let activeGalleryType = 'ทั้งหมด';
+
+        const DEFAULT_PRICE_CONFIG = {
+            rates: {
+                commercial: { standard: 11500, premium: 14500, luxury: 19500 },
+                house:      { standard: 10500, premium: 13500, luxury: 18500 },
+                extension:  { standard: 12000, premium: 15500, luxury: 21000 }
+            },
+            categories: [
+                { id: 'cat-3d', label: 'ออกแบบสถาปัตยกรรมและภาพจำลอง 3D', desc: 'แปลนก่อสร้าง + ภาพ Perspective', mode: 'per_sqm', price: 280, checked: true },
+                { id: 'cat-bathroom', label: 'งานห้องน้ำและสุขภัณฑ์', desc: 'กระเบื้อง กันซึม ฉากกั้นอาบน้ำ สุขภัณฑ์', mode: 'fixed', price: 85000, checked: false },
+                { id: 'cat-kitchen', label: 'งานห้องครัวและเคาน์เตอร์', desc: 'เคาน์เตอร์ปูน/บิวท์อิน ซิงค์ เครื่องดูดควัน', mode: 'fixed', price: 120000, checked: false },
+                { id: 'cat-living', label: 'งานห้องนั่งเล่นและฝ้าหลุม', desc: 'ผนังตกแต่ง ไฟซ่อน ฝ้าเพดาน งานสี', mode: 'fixed', price: 95000, checked: false },
+                { id: 'cat-struct', label: 'งานโครงสร้างและเสริมฐานราก', desc: 'เสริมคาน เหล็ก เข็มไมโครไพล์ (กรณีต่อเติม)', mode: 'fixed', price: 180000, checked: false },
+                { id: 'cat-garden', label: 'งานสวนและภูมิทัศน์', desc: 'จัดสวน ปูหญ้า ทางเดิน ระแนงบังตา', mode: 'fixed', price: 65000, checked: false },
+                { id: 'cat-mep', label: 'เดินงานระบบไฟฟ้า-ประปาใหม่ทั้งอาคาร', desc: 'ตู้เมน สายไฟ ท่อประปา ปั๊มน้ำ', mode: 'per_sqm', price: 1200, checked: false },
+                { id: 'cat-builtin', label: 'งานเฟอร์นิเจอร์บิวท์อินทั้งหลัง', desc: 'ตู้เสื้อผ้า ชั้นวาง ไม้จริง/ลามิเนต', mode: 'per_sqm', price: 4800, checked: false }
+            ]
+        };
+
+        let priceConfig = JSON.parse(JSON.stringify(DEFAULT_PRICE_CONFIG));
+
+        function loadPriceConfig() {
+            try {
+                const raw = localStorage.getItem(PRICE_CONFIG_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed.rates && Array.isArray(parsed.categories)) {
+                        priceConfig = parsed;
+                    }
+                }
+            } catch {}
+        }
+
+        function savePriceConfigToStorage() {
+            try {
+                localStorage.setItem(PRICE_CONFIG_KEY, JSON.stringify(priceConfig));
+            } catch {}
+        }
+
+        // ==================== Price & Category Settings Modal ====================
+        window.openPriceSettingsModal = function() {
+            if (!isOwner) return;
+            const r = priceConfig.rates;
+            document.getElementById('pr-commercial-standard').value = r.commercial.standard;
+            document.getElementById('pr-commercial-premium').value = r.commercial.premium;
+            document.getElementById('pr-commercial-luxury').value = r.commercial.luxury;
+            document.getElementById('pr-house-standard').value = r.house.standard;
+            document.getElementById('pr-house-premium').value = r.house.premium;
+            document.getElementById('pr-house-luxury').value = r.house.luxury;
+            document.getElementById('pr-extension-standard').value = r.extension.standard;
+            document.getElementById('pr-extension-premium').value = r.extension.premium;
+            document.getElementById('pr-extension-luxury').value = r.extension.luxury;
+
+            const editor = document.getElementById('price-categories-editor');
+            editor.innerHTML = '';
+            priceConfig.categories.forEach(cat => addPriceCategoryRow(cat));
+            document.getElementById('price-modal').classList.remove('hidden');
+        };
+        window.closePriceSettingsModal = () => document.getElementById('price-modal').classList.add('hidden');
+        window.addPriceCategoryRow = function(cat = { id: 'cat-' + Date.now(), label: '', desc: '', mode: 'fixed', price: 50000, checked: false }) {
+            const editor = document.getElementById('price-categories-editor');
+            const row = document.createElement('div');
+            row.className = 'p-3.5 border border-line bg-sand/40 rounded-sm grid grid-cols-1 sm:grid-cols-12 gap-3 items-center pr-cat-row';
+            row.dataset.id = cat.id;
+            row.dataset.checked = cat.checked ? '1' : '0';
+            row.innerHTML = `
+                <input type="text" class="pr-cat-label sm:col-span-4 bg-paper border border-line px-2.5 py-1.5 rounded-sm focus:outline-none focus:border-navy" placeholder="ชื่อหมวดหมู่ เช่น ห้องน้ำ" value="${escapeHtml(cat.label)}">
+                <input type="text" class="pr-cat-desc sm:col-span-3 bg-paper border border-line px-2.5 py-1.5 rounded-sm focus:outline-none focus:border-navy" placeholder="คำอธิบายสั้น ๆ" value="${escapeHtml(cat.desc || '')}">
+                <select class="pr-cat-mode sm:col-span-2 bg-paper border border-line px-2 py-1.5 rounded-sm focus:outline-none">
+                    <option value="fixed" ${cat.mode === 'fixed' ? 'selected' : ''}>เหมา/โซน</option>
+                    <option value="per_sqm" ${cat.mode === 'per_sqm' ? 'selected' : ''}>ต่อ ตร.ม.</option>
+                </select>
+                <input type="number" class="pr-cat-price sm:col-span-2 bg-paper border border-line px-2.5 py-1.5 text-right rounded-sm focus:outline-none focus:border-navy" value="${Number(cat.price) || 0}">
+                <button type="button" onclick="this.closest('.pr-cat-row').remove()" class="sm:col-span-1 text-stone hover:text-red-700 text-center">ลบ</button>
+            `;
+            editor.appendChild(row);
+        };
+        window.savePriceSettings = function() {
+            priceConfig.rates = {
+                commercial: {
+                    standard: Number(document.getElementById('pr-commercial-standard').value) || 11500,
+                    premium: Number(document.getElementById('pr-commercial-premium').value) || 14500,
+                    luxury: Number(document.getElementById('pr-commercial-luxury').value) || 19500
+                },
+                house: {
+                    standard: Number(document.getElementById('pr-house-standard').value) || 10500,
+                    premium: Number(document.getElementById('pr-house-premium').value) || 13500,
+                    luxury: Number(document.getElementById('pr-house-luxury').value) || 18500
+                },
+                extension: {
+                    standard: Number(document.getElementById('pr-extension-standard').value) || 12000,
+                    premium: Number(document.getElementById('pr-extension-premium').value) || 15500,
+                    luxury: Number(document.getElementById('pr-extension-luxury').value) || 21000
+                }
+            };
+            const rows = [];
+            document.querySelectorAll('#price-categories-editor .pr-cat-row').forEach((row, idx) => {
+                const label = row.querySelector('.pr-cat-label').value.trim();
+                if (!label) return;
+                rows.push({
+                    id: row.dataset.id || ('cat-' + idx),
+                    label,
+                    desc: row.querySelector('.pr-cat-desc').value.trim(),
+                    mode: row.querySelector('.pr-cat-mode').value,
+                    price: Number(row.querySelector('.pr-cat-price').value) || 0,
+                    checked: row.dataset.checked === '1'
+                });
+            });
+            if (rows.length) priceConfig.categories = rows;
+            savePriceConfigToStorage();
+            renderEstimatorCategories();
+            calculateEstimate(false);
+            closePriceSettingsModal();
+            showToast('บันทึกเรทราคาและหมวดหมู่เรียบร้อยแล้ว');
+        };
+        window.resetPriceSettings = function() {
+            priceConfig = JSON.parse(JSON.stringify(DEFAULT_PRICE_CONFIG));
+            savePriceConfigToStorage();
+            renderEstimatorCategories();
+            calculateEstimate(false);
+            openPriceSettingsModal();
+            showToast('คืนค่าเรทราคาเริ่มต้นแล้ว');
+        };
+
+        // ==================== Brand Logo & GIF Settings Modal ====================
+        window.openBrandSettingsModal = function() {
+            if (!isOwner) return;
+            applyBrandLogo();
+            applyEngineerGif();
+            try {
+                document.getElementById('brand-logo-url').value = localStorage.getItem(LOGO_STORAGE_KEY) || '';
+            } catch {}
+            document.getElementById('brand-modal').classList.remove('hidden');
+        };
+        window.closeBrandSettingsModal = () => document.getElementById('brand-modal').classList.add('hidden');
+        window.handleLogoFileUpload = function(e) {
+            const file = e.target.files?.[0]; if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (evt) => {
+                try { localStorage.setItem(LOGO_STORAGE_KEY, evt.target.result); } catch {}
+                applyBrandLogo();
+                showToast('อัปโหลดโลโก้เรียบร้อยแล้ว');
+            };
+            reader.readAsDataURL(file);
+        };
+        window.saveBrandLogoUrl = function() {
+            const url = document.getElementById('brand-logo-url').value.trim();
+            try {
+                if (url) localStorage.setItem(LOGO_STORAGE_KEY, url);
+                else localStorage.removeItem(LOGO_STORAGE_KEY);
+            } catch {}
+            applyBrandLogo();
+            closeBrandSettingsModal();
+            showToast('บันทึกลิงก์โลโก้เรียบร้อยแล้ว');
+        };
+        window.resetLogoToDefaultSvg = function() {
+            try { localStorage.removeItem(LOGO_STORAGE_KEY); } catch {}
+            document.getElementById('brand-logo-url').value = '';
+            applyBrandLogo();
+            showToast('คืนค่าโลโก้เริ่มต้นแล้ว');
+        };
+        window.handleEngineerGifUpload = function(e) {
+            const file = e.target.files?.[0]; if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (evt) => {
+                try { localStorage.setItem(GIF_STORAGE_KEY, evt.target.result); } catch {}
+                applyEngineerGif();
+                showToast('อัปโหลด GIF วิศวกรเรียบร้อยแล้ว');
+            };
+            reader.readAsDataURL(file);
+        };
+        window.resetEngineerGif = function() {
+            try { localStorage.removeItem(GIF_STORAGE_KEY); } catch {}
+            applyEngineerGif();
+            showToast('คืนค่าไฟล์ GIF เริ่มต้นแล้ว');
+        };
+        window.testEngineerLoader = function() {
+            closeBrandSettingsModal();
+            document.getElementById('estimator').scrollIntoView({ behavior: 'smooth' });
+            calculateEstimate(true);
+        };
+
+        function renderEstimatorCategories() {
+            const dropdown = document.getElementById('est-category-dropdown');
+            const tagsWrap = document.getElementById('est-selected-tags');
+            if (!dropdown || !tagsWrap) return;
+
+            dropdown.innerHTML = `<option value="">-- เลือกหมวดหมู่ / โซนงาน --</option>` +
+                priceConfig.categories.map(cat =>
+                    `<option value="${cat.id}">${escapeHtml(cat.label)}</option>`
+                ).join('');
+
+            const selected = priceConfig.categories.filter(c => c.checked);
+            tagsWrap.innerHTML = selected.map(cat => `
+                <span class="inline-flex items-center gap-2 px-3 py-1.5 bg-paper border border-line text-navy text-[15px] rounded-sm">
+                    <span>${escapeHtml(cat.label)}</span>
+                    <button type="button" onclick="removeSelectedEstCategory('${cat.id}')" class="text-stone hover:text-red-700 leading-none" aria-label="ลบหมวดหมู่">&times;</button>
+                </span>
+            `).join('');
+        }
+
+        window.addSelectedEstCategory = function(catId) {
+            if (!catId) return;
+            const cat = priceConfig.categories.find(c => c.id === catId);
+            if (cat && !cat.checked) {
+                cat.checked = true;
+                renderEstimatorCategories();
+                calculateEstimate(true);
+            }
+            const dropdown = document.getElementById('est-category-dropdown');
+            if (dropdown) dropdown.value = '';
+        };
+
+        window.removeSelectedEstCategory = function(catId) {
+            const cat = priceConfig.categories.find(c => c.id === catId);
+            if (cat) {
+                cat.checked = false;
+                renderEstimatorCategories();
+                calculateEstimate(true);
+            }
+        };
+
+        window.deleteComment = async function(id) {
+            if (!isOwner) return;
+            try {
+                if (useFirestore && db) {
+                    const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'comments');
+                    await deleteDoc(doc(colRef, id));
+                } else {
+                    comments = comments.filter(c => c.id !== id);
+                    saveCommentsFallback();
+                    renderComments();
+                }
+                showToast('ลบรีวิวเรียบร้อยแล้ว');
+            } catch (err) {
+                console.warn(err);
+            }
+        };
+
+        // ==================== Contact / LINE ====================
+        window.handleContactSubmit = async function(e) {
+            e.preventDefault();
+            const name = document.getElementById('contact-name').value.trim();
+            const phone = document.getElementById('contact-phone').value.trim();
+            const message = document.getElementById('contact-message').value.trim();
+            const summaryText = `สนใจติดต่อ Change at Home\nชื่อ: ${name}\nเบอร์โทร: ${phone}\nรายละเอียด:\n${message || '-'}`;
+
+            let lineConfig = { oaId: '', webhookUrl: '' };
+            try { lineConfig = JSON.parse(localStorage.getItem(LINE_CONFIG_KEY) || '{}'); } catch {}
+
+            if (lineConfig.webhookUrl) {
+                try {
+                    fetch(lineConfig.webhookUrl, {
+                        method: 'POST', mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ name, phone, message, text: summaryText, createdAt: new Date().toISOString() })
+                    });
+                } catch {}
+            }
+
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = summaryText;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                ta.remove();
+            } catch {}
+
+            const oaId = (lineConfig.oaId || '').trim();
+            const encodedMsg = encodeURIComponent(summaryText);
+            const lineUrl = oaId
+                ? `https://line.me/R/oaMessage/${encodeURIComponent(oaId.startsWith('@') ? oaId : '@' + oaId)}/?${encodedMsg}`
+                : `https://line.me/R/share?text=${encodedMsg}`;
+
+            window.open(lineUrl, '_blank', 'noopener,noreferrer');
+            showToast('กำลังเปิด LINE พร้อมข้อความสรุปให้แล้วครับ');
+            e.target.reset();
+        };
+
+        window.openLineSettingsModal = function() {
+            if (!isOwner) return;
+            try {
+                const cfg = JSON.parse(localStorage.getItem(LINE_CONFIG_KEY) || '{}');
+                document.getElementById('line-oa-input').value = cfg.oaId || '';
+                document.getElementById('line-webhook-input').value = cfg.webhookUrl || '';
+            } catch {}
+            document.getElementById('line-modal').classList.remove('hidden');
+        };
+        window.closeLineSettingsModal = () => document.getElementById('line-modal').classList.add('hidden');
+        window.saveLineSettings = function() {
+            try {
+                localStorage.setItem(LINE_CONFIG_KEY, JSON.stringify({
+                    oaId: document.getElementById('line-oa-input').value.trim(),
+                    webhookUrl: document.getElementById('line-webhook-input').value.trim()
+                }));
+                closeLineSettingsModal();
+                showToast('บันทึกการตั้งค่า LINE เรียบร้อยแล้ว');
+            } catch {}
+        };
+
+        window.showToast = function(msg) {
+            const c = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            el.className = 'bg-navy text-paper text-[16px] px-4 py-3 rounded-sm shadow-sm border border-navy pointer-events-auto transition-opacity duration-300';
+            el.textContent = msg;
+            c.appendChild(el);
+            setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3200);
+        };
+
+        // ==================== Init ====================
+        const INITIAL_PROJECTS = [
+            {
+                id: 'cah-demo-1',
+                title: 'รีโนเวตอาคารพาณิชย์ 3 ชั้น สไตล์ Warm Modern',
+                category: 'อาคารพาณิชย์/รีโนเวต',
+                location: 'ลาดพร้าว, กรุงเทพฯ',
+                area: 210,
+                duration: '4 เดือน',
+                coverUrl: 'https://placehold.co/800x600/112233/FAF8F5?text=Shophouse+Renovation',
+                videoUrl: '',
+                description: 'ปรับปรุงอาคารพาณิชย์เก่าอายุกว่า 25 ปี เป็นโฮมออฟฟิศและที่พักอาศัย เสริมโครงสร้างเหล็กหน้าอาคารใหม่ทั้งหมด พร้อมงานระบบไฟฟ้า-ประปาและฝ้าเพดานใหม่',
+                gallery: [
+                    { url: 'https://placehold.co/800x600/E4DFD7/6B6862?text=Before', type: 'Before', caption: 'สภาพอาคารเดิมก่อนเริ่มรีโนเวต' },
+                    { url: 'https://placehold.co/800x600/112233/FAF8F5?text=After', type: 'After', caption: 'หลังรีโนเวตเสร็จสมบูรณ์' }
+                ],
+                boq: [
+                    { category: 'งานโครงสร้าง', item: 'งานรื้อถอนและเสริมโครงสร้างเหล็กหน้าอาคาร', qty: '1 เหมา', material: 280000, labor: 140000 },
+                    { category: 'งานสถาปัตยกรรม', item: 'งานก่อฉาบ ปูกระเบื้อง ทาสี และกระจกอลูมิเนียม', qty: '210 ตร.ม.', material: 520000, labor: 260000 },
+                    { category: 'งานระบบ MEP', item: 'เดินสายไฟ ท่อประปา และสุขภัณฑ์ใหม่', qty: '1 เหมา', material: 185000, labor: 95000 }
+                ],
+                createdAt: Date.now() - 300000
+            },
+            {
+                id: 'cah-demo-2',
+                title: 'รีโนเวตบ้านเดี่ยว 2 ชั้น และต่อเติมครัวไทย',
+                category: 'บ้านพักอาศัย',
+                location: 'รามอินทรา, กรุงเทพฯ',
+                area: 180,
+                duration: '3.5 เดือน',
+                coverUrl: 'https://placehold.co/800x600/C87932/FAF8F5?text=House+Renovation',
+                videoUrl: '',
+                description: 'รีโนเวตพื้นที่ชั้นล่างให้โปร่งโล่ง เชื่อมต่อห้องนั่งเล่นกับส่วนรับประทานอาหาร พร้อมต่อเติมห้องครัวไทยและโรงจอดรถลงเสาเข็มไมโครไพล์',
+                gallery: [
+                    { url: 'https://placehold.co/800x600/C87932/FAF8F5?text=3D+Perspective', type: '3D', caption: 'ภาพจำลอง 3 มิติก่อนก่อสร้าง' }
+                ],
+                boq: [
+                    { category: 'งานโครงสร้าง', item: 'งานเสาเข็มไมโครไพล์และพื้นครัวต่อเติม', qty: '1 เหมา', material: 190000, labor: 110000 },
+                    { category: 'งานตกแต่งภายใน', item: 'เคาน์เตอร์ครัวปูน ฝ้าหลุม และพื้น SPC', qty: '180 ตร.ม.', material: 390000, labor: 180000 }
+                ],
+                createdAt: Date.now() - 200000
+            },
+            {
+                id: 'cah-demo-3',
+                title: 'ต่อเติมและตกแต่งคาเฟ่โทนอบอุ่น',
+                category: 'ต่อเติม/ตกแต่งภายใน',
+                location: 'อารีย์, กรุงเทพฯ',
+                area: 95,
+                duration: '2 เดือน',
+                coverUrl: 'https://placehold.co/800x600/6B6862/FAF8F5?text=Cafe+Interior',
+                videoUrl: '',
+                description: 'ออกแบบภาพ 3D และก่อสร้างงานตกแต่งภายในคาเฟ่ เคาน์เตอร์บาร์ไม้จริง ระบบไฟ Warm White และงานสวนด้านหน้าร้าน',
+                gallery: [],
+                boq: [
+                    { category: 'งานตกแต่งภายใน', item: 'เคาน์เตอร์บาร์และเฟอร์นิเจอร์บิวท์อิน', qty: '1 เหมา', material: 240000, labor: 120000 },
+                    { category: 'งานสวนและภูมิทัศน์', item: 'ปูทางเดินและจัดสวนหน้าร้าน', qty: '1 เหมา', material: 45000, labor: 20000 }
+                ],
+                createdAt: Date.now() - 100000
+            }
+        ];
+
+        function loadLocalFallback() {
+            try {
+                const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+                projects = raw ? JSON.parse(raw) : [...INITIAL_PROJECTS];
+            } catch {
+                projects = [...INITIAL_PROJECTS];
+            }
+            renderPortfolio();
+        }
+
+        function saveLocalFallback() {
+            try { localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(projects)); } catch {}
+        }
+
+        const INITIAL_COMMENTS = [
+            {
+                id: 'cah-cmt-1',
+                name: 'คุณวิชัย',
+                project: 'รีโนเวตอาคารพาณิชย์ 3 ชั้น',
+                rating: 5,
+                text: 'ทีมงานดูแลละเอียดมากครับ ตาราง BOQ ชัดเจนตั้งแต่วันแรก ไม่มีงบบานปลาย ส่งมอบงานตรงเวลาครับ',
+                createdAt: Date.now() - 86400000 * 5
+            },
+            {
+                id: 'cah-cmt-2',
+                name: 'คุณนภาพร',
+                project: 'ต่อเติมครัวไทยและห้องน้ำ',
+                rating: 5,
+                text: 'ชอบตรงที่มีภาพ 3D ให้ดูก่อนทำจริง พอเสร็จออกมาตรงปกมาก ช่างประจำเรียบร้อยและเก็บงานสะอาดดีค่ะ',
+                createdAt: Date.now() - 86400000 * 12
+            },
+            {
+                id: 'cah-cmt-3',
+                name: 'คุณเอกราช',
+                project: 'ตกแต่งภายในคาเฟ่',
+                rating: 5,
+                text: 'วิศวกรอัปเดตงานให้ทุกสัปดาห์ สบายใจมากครับ โอกาสหน้ามีโปรเจกต์ใหม่จะเรียกใช้ Change at Home อีกแน่นอน',
+                createdAt: Date.now() - 86400000 * 20
+            }
+        ];
+
+        function loadCommentsFallback() {
+            try {
+                const raw = localStorage.getItem(COMMENTS_STORAGE_KEY);
+                comments = raw ? JSON.parse(raw) : [...INITIAL_COMMENTS];
+            } catch {
+                comments = [...INITIAL_COMMENTS];
+            }
+            renderComments();
+        }
+
+        function saveCommentsFallback() {
+            try { localStorage.setItem(COMMENTS_STORAGE_KEY, JSON.stringify(comments)); } catch {}
+        }
+
+        function listenCommentsFirestore() {
+            if (!db || !currentUser) return;
+            const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'comments');
+            onSnapshot(colRef, (snap) => {
+                if (snap.empty) {
+                    comments = [...INITIAL_COMMENTS];
+                } else {
+                    const arr = [];
+                    snap.forEach(d => arr.push({ id: d.id, ...d.data() }));
+                    arr.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    comments = arr;
+                }
+                renderComments();
+            }, () => loadCommentsFallback());
+        }
+
+        function renderComments() {
+            const listEl = document.getElementById('comments-list');
+            const countEl = document.getElementById('comments-count');
+            if (countEl) countEl.textContent = comments.length;
+            if (!listEl) return;
+
+            if (!comments.length) {
+                listEl.innerHTML = `<div class="col-span-full py-12 text-center text-stone border border-line bg-sand/30 rounded-sm">ยังไม่มีความคิดเห็นในขณะนี้</div>`;
+                return;
+            }
+
+            listEl.innerHTML = comments.map(c => {
+                const rating = Math.max(1, Math.min(5, Number(c.rating) || 5));
+                const stars = '★'.repeat(rating) + '☆'.repeat(5 - rating);
+                const dateStr = c.createdAt ? new Date(c.createdAt).toLocaleDateString('th-TH', { year: 'numeric', month: 'short', day: 'numeric' }) : '';
+                return `
+                <article class="bg-sand/40 border border-line p-6 rounded-sm flex flex-col justify-between gap-4">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-amber text-[18px] tracking-wider">${stars}</span>
+                            <span class="text-[14px] text-stone">${dateStr}</span>
+                        </div>
+                        <p class="text-[17px] text-charcoal leading-relaxed">“${escapeHtml(c.text)}”</p>
+                    </div>
+                    <div class="pt-3 border-t border-line flex items-end justify-between gap-2">
+                        <div>
+                            <div class="font-semibold text-navy text-[17px]">${escapeHtml(c.name)}</div>
+                            ${c.project ? `<div class="text-[14px] text-stone">${escapeHtml(c.project)}</div>` : ''}
+                        </div>
+                        ${isOwner ? `<button type="button" onclick="deleteComment('${c.id}')" class="text-[14px] text-stone hover:text-red-700 hover:underline">ลบรีวิว</button>` : ''}
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        window.setCommentRating = function(val) {
+            const rating = Math.max(1, Math.min(5, Number(val) || 5));
+            const input = document.getElementById('c-rating');
+            if (input) input.value = rating;
+            const label = document.getElementById('star-label');
+            if (label) label.textContent = `${rating} / 5 ดาว`;
+            document.querySelectorAll('#star-selector .star-btn').forEach(btn => {
+                const s = Number(btn.dataset.star);
+                btn.classList.toggle('text-amber', s <= rating);
+                btn.classList.toggle('text-line', s > rating);
+            });
+        };
+
+        window.handleCommentSubmit = async function(e) {
+            e.preventDefault();
+            const name = document.getElementById('c-name').value.trim();
+            const project = document.getElementById('c-project').value.trim();
+            const rating = Number(document.getElementById('c-rating').value) || 5;
+            const text = document.getElementById('c-text').value.trim();
+            if (!name || !text) return;
+
+            const payload = { name, project, rating, text, createdAt: Date.now() };
+            try {
+                if (useFirestore && db) {
+                    const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'comments');
+                    await addDoc(colRef, payload);
+                } else {
+                    comments.unshift({ id: 'cah-cmt-' + Date.now(), ...payload });
+                    saveCommentsFallback();
+                    renderComments();
+                }
+                e.target.reset();
+                window.setCommentRating(5);
+                showToast('ขอบคุณสำหรับความคิดเห็นครับ');
+            } catch {
+                showToast('เกิดข้อผิดพลาดในการส่งความคิดเห็น');
+            }
+        };
+
+        function fmt(n) {
+            return Number(n || 0).toLocaleString('th-TH');
+        }
+        function escapeHtml(s) {
+            return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+        function calcBoqTotal(boq) {
+            return (boq || []).reduce((sum, r) => sum + (Number(r.material) || 0) + (Number(r.labor) || 0), 0);
+        }
+        function getYouTubeEmbed(url) {
+            if (!url) return '';
+            const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
+            return m ? `https://www.youtube.com/embed/${m[1]}` : '';
+        }
+
+        function applyBrandLogo() {
+            let customLogo = '';
+            try { customLogo = localStorage.getItem(LOGO_STORAGE_KEY) || ''; } catch {}
+            const svgTpl = document.getElementById('default-building-svg');
+            const slots = ['header-logo-mark', 'hero-logo-mark', 'footer-logo-mark', 'preloader-logo-mark', 'brand-preview-box'];
+            slots.forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                if (customLogo) {
+                    el.innerHTML = `<img src="${customLogo}" alt="Change at Home" class="w-full h-full object-contain">`;
+                } else if (id === 'header-logo-mark' || id === 'hero-logo-mark' || id === 'footer-logo-mark' || id === 'brand-preview-box') {
+                    el.innerHTML = `<img src="Gemini_Generated_Image_fbbe3b973d7099d1_2.png" alt="Change at Home" class="w-full h-full object-contain" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');"><div class="hidden w-full h-full">${svgTpl ? svgTpl.innerHTML : ''}</div>`;
+                } else if (svgTpl) {
+                    el.innerHTML = svgTpl.innerHTML;
+                }
+            });
+            const prePlain = document.getElementById('preloader-img-plain');
+            if (prePlain && customLogo) {
+                prePlain.src = customLogo;
+                prePlain.style.display = '';
+            }
+        }
+
+        function tryKeyOutCheckerboard(src, callback) {
+            const img = new Image();
+            img.crossOrigin = 'anonymous';
+            img.onload = () => {
+                try {
+                    const canvas = document.createElement('canvas');
+                    const w = img.naturalWidth || img.width;
+                    const h = img.naturalHeight || img.height;
+                    if (!w || !h) return callback(src);
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+                    ctx.drawImage(img, 0, 0);
+                    const imgData = ctx.getImageData(0, 0, w, h);
+                    const d = imgData.data;
+
+                    // ตรวจจับว่าภาพมีพื้นหลังขาวหรือเทาอ่อนคล้ายตารางหมากรุกบริเวณขอบ
+                    let lightCornerCount = 0;
+                    const corners = [
+                        [0, 0], [w - 1, 0], [0, h - 1], [w - 1, h - 1],
+                        [Math.floor(w / 2), 0], [Math.floor(w / 2), h - 1]
+                    ];
+                    corners.forEach(([x, y]) => {
+                        const i = (y * w + x) * 4;
+                        if (d[i] > 185 && d[i + 1] > 185 && d[i + 2] > 185) lightCornerCount++;
+                    });
+                    if (lightCornerCount < 3) return callback(src);
+
+                    const visited = new Uint8Array(w * h);
+                    const queue = new Int32Array(w * h);
+                    let head = 0, tail = 0;
+                    const isBgLike = (idx) => {
+                        const p = idx * 4;
+                        const r = d[p], g = d[p + 1], b = d[p + 2];
+                        const maxC = Math.max(r, g, b), minC = Math.min(r, g, b);
+                        return minC > 175 && (maxC - minC) < 28;
+                    };
+                    const push = (x, y) => {
+                        if (x < 0 || y < 0 || x >= w || y >= h) return;
+                        const idx = y * w + x;
+                        if (visited[idx]) return;
+                        visited[idx] = 1;
+                        if (isBgLike(idx)) {
+                            d[idx * 4 + 3] = 0;
+                            queue[tail++] = idx;
+                        }
+                    };
+                    for (let x = 0; x < w; x++) { push(x, 0); push(x, h - 1); }
+                    for (let y = 0; y < h; y++) { push(0, y); push(w - 1, y); }
+                    while (head < tail) {
+                        const cur = queue[head++];
+                        const cx = cur % w, cy = (cur - cx) / w;
+                        push(cx + 1, cy); push(cx - 1, cy); push(cx, cy + 1); push(cx, cy - 1);
+                    }
+                    ctx.putImageData(imgData, 0, 0);
+                    callback(canvas.toDataURL('image/png'));
+                } catch {
+                    callback(src);
+                }
+            };
+            img.onerror = () => callback(src);
+            img.src = src;
+        }
+
+        function applyEngineerGif() {
+            let customGif = '';
+            try { customGif = localStorage.getItem(GIF_STORAGE_KEY) || ''; } catch {}
+            const src = customGif || 'Gemini_Generated_Gif_61558b7b99954c57_2.gif';
+            const gifEl = document.getElementById('engineer-gif');
+            const previewEl = document.getElementById('brand-gif-preview');
+            if (gifEl) {
+                gifEl.src = src;
+                gifEl.style.display = '';
+            }
+            if (previewEl) {
+                previewEl.src = src;
+                previewEl.style.opacity = '1';
+            }
+            tryKeyOutCheckerboard(src, (cleanUrl) => {
+                if (!cleanUrl || cleanUrl === src) return;
+                if (gifEl && gifEl.src.endsWith(src)) gifEl.src = cleanUrl;
+                if (previewEl && previewEl.src.endsWith(src)) previewEl.src = cleanUrl;
+            });
+        }
+
+        let splashTimer = null;
+        window.playLogoSplash = function(durationMs = 1450) {
+            const preloader = document.getElementById('cah-preloader');
+            const wordmark = document.getElementById('preloader-wordmark');
+            if (!preloader) return;
+            clearTimeout(splashTimer);
+            preloader.classList.remove('is-done');
+            preloader.setAttribute('aria-hidden', 'false');
+            if (wordmark) {
+                wordmark.classList.remove('is-animating');
+                void wordmark.offsetWidth;
+                wordmark.classList.add('is-animating');
+            }
+            splashTimer = setTimeout(() => {
+                preloader.classList.add('is-done');
+                preloader.setAttribute('aria-hidden', 'true');
+            }, durationMs);
+        };
+
+        async function init() {
+            applyBrandLogo();
+            applyEngineerGif();
+            loadPriceConfig();
+            renderEstimatorCategories();
+            loadCustomPageTexts();
+            setupSmartHeader();
+            window.playLogoSplash(1450);
+            calculateEstimate(false);
+
+            if (firebaseConfig) {
+                try {
+                    const app = initializeApp(firebaseConfig);
+                    db = getFirestore(app);
+                    auth = getAuth(app);
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                        currentUser = cred.user;
+                    } else {
+                        const cred = await signInAnonymously(auth);
+                        currentUser = cred.user;
+                    }
+                    useFirestore = true;
+                    listenFirestore();
+                    listenCommentsFirestore();
+                } catch {
+                    loadLocalFallback();
+                    loadCommentsFallback();
+                }
+            } else {
+                loadLocalFallback();
+                loadCommentsFallback();
+            }
+        }
+
+        function listenFirestore() {
+            if (!db || !currentUser) return;
+            const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'projects');
+            onSnapshot(colRef, async (snap) => {
+                if (snap.empty) {
+                    projects = [...INITIAL_PROJECTS];
+                    renderPortfolio();
+                } else {
+                    const arr = [];
+                    snap.forEach(d => arr.push({ id: d.id, ...d.data() }));
+                    arr.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    projects = arr;
+                    renderPortfolio();
+                }
+            }, () => loadLocalFallback());
+        }
+
+        window.renderPortfolio = function() {
+            document.getElementById('portfolio-loading').classList.add('hidden');
+            const grid = document.getElementById('portfolio-grid');
+            const empty = document.getElementById('portfolio-empty');
+            const list = activeCategory === 'ทั้งหมด' ? projects : projects.filter(p => p.category === activeCategory);
+
+            if (list.length === 0) {
+                grid.classList.add('hidden');
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+            grid.classList.remove('hidden');
+
+            grid.innerHTML = list.map(p => {
+                const total = calcBoqTotal(p.boq);
+                return `
+                <article class="group flex flex-col">
+                    <button onclick="openDetailModal('${p.id}')" class="text-left block w-full overflow-hidden bg-sand aspect-[4/3] mb-4">
+                        <img src="${p.coverUrl}" onerror="this.src='https://placehold.co/800x600/F2EFE9/6B6862?text=Change+at+Home'" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover image-zoom">
+                    </button>
+                    <div class="flex items-center justify-between text-[15px] text-amber font-medium mb-1">
+                        <span>${escapeHtml(p.category)}</span>
+                        <span class="text-stone">${p.area} ตร.ม.</span>
+                    </div>
+                    <h3 class="text-[21px] font-semibold text-navy leading-snug mb-2">
+                        <button onclick="openDetailModal('${p.id}')" class="text-left hover:text-amber transition-colors">${escapeHtml(p.title)}</button>
+                    </h3>
+                    <div class="flex items-center justify-between text-[16px] text-stone mt-auto pt-3 border-t border-line">
+                        <span>${escapeHtml(p.location)}</span>
+                        <span class="text-navy font-semibold">${total > 0 ? `~${fmt(total)} บาท` : 'ตามแบบ BOQ'}</span>
+                    </div>
+                    ${isOwner ? `
+                    <div class="flex gap-4 mt-2.5 text-[16px]">
+                        <button onclick="openProjectFormModal('${p.id}')" class="text-amber hover:underline">แก้ไข</button>
+                        <button onclick="deleteProject('${p.id}')" class="text-stone hover:text-red-700 hover:underline">ลบรายการ</button>
+                    </div>` : ''}
+                </article>`;
+            }).join('');
+        };
+
+        window.filterProjects = function(cat) {
+            activeCategory = cat;
+            document.querySelectorAll('.filter-tab').forEach(btn => {
+                btn.className = btn.dataset.filter === cat
+                    ? 'filter-tab py-2.5 px-3 border-b-2 transition-colors tab-active font-semibold whitespace-nowrap'
+                    : 'filter-tab py-2.5 px-3 border-b-2 border-transparent text-stone hover:text-navy transition-colors whitespace-nowrap';
+            });
+            renderPortfolio();
+        };
+
+        // Detail Modal
+        window.openDetailModal = function(id) {
+            const p = projects.find(x => x.id === id);
+            if (!p) return;
+            activeProject = p;
+            activeGalleryType = 'ทั้งหมด';
+            const total = calcBoqTotal(p.boq);
+            document.getElementById('d-category').textContent = p.category;
+            document.getElementById('d-title').textContent = p.title;
+            document.getElementById('d-location').textContent = p.location;
+            document.getElementById('d-area').textContent = `${p.area} ตร.ม.`;
+            document.getElementById('d-duration').textContent = p.duration;
+            document.getElementById('d-budget').textContent = total > 0 ? `~${fmt(total)} บาท` : 'ตามใบเสนอราคา';
+            document.getElementById('d-description').textContent = p.description;
+            document.getElementById('d-cover').src = p.coverUrl;
+            renderGallery(); renderVideo(); renderBoq(); switchDetailTab('info');
+            document.getElementById('detail-modal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        };
+        window.closeDetailModal = function() {
+            document.getElementById('detail-modal').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+            document.getElementById('d-video-container').innerHTML = '';
+        };
+        window.switchDetailTab = function(tab) {
+            ['info', 'gallery', 'video', 'boq'].forEach(t => {
+                document.getElementById(`dpanel-${t}`).classList.toggle('hidden', t !== tab);
+                document.getElementById(`dtab-${t}`).className = t === tab
+                    ? 'dtab-btn py-3.5 px-2 border-b-2 tab-active whitespace-nowrap font-semibold'
+                    : 'dtab-btn py-3.5 px-2 border-b-2 border-transparent text-stone hover:text-navy whitespace-nowrap';
+            });
+            if (tab === 'video') renderVideo();
+        };
+        window.filterGallery = function(type) {
+            activeGalleryType = type;
+            document.querySelectorAll('.gal-filter').forEach(b => {
+                const match = (type === 'ทั้งหมด' && b.textContent.includes('ทั้งหมด')) || b.textContent.includes(type);
+                b.className = match ? 'gal-filter font-semibold text-navy border-b border-amber pb-1' : 'gal-filter text-stone hover:text-navy pb-1';
+            });
+            renderGallery();
+        };
+        function renderGallery() {
+            const grid = document.getElementById('d-gallery-grid');
+            const list = (activeProject?.gallery || []).filter(g => activeGalleryType === 'ทั้งหมด' || g.type === activeGalleryType);
+            grid.innerHTML = list.length ? list.map(g => `
+                <div>
+                    <div class="aspect-[4/3] w-full overflow-hidden bg-sand">
+                        <img src="${g.url}" onerror="this.src='https://placehold.co/800x600/F2EFE9/6B6862?text=Image'" class="w-full h-full object-cover">
+                    </div>
+                    <div class="mt-2 flex items-baseline justify-between gap-2 text-[16px]">
+                        <span class="text-charcoal">${escapeHtml(g.caption || '')}</span>
+                        <span class="text-amber font-medium shrink-0">${escapeHtml(g.type)}</span>
+                    </div>
+                </div>`).join('') : `<div class="col-span-full py-12 text-center text-stone text-[18px]">ไม่มีภาพในหมวดหมู่นี้</div>`;
+        }
+        function renderVideo() {
+            const c = document.getElementById('d-video-container');
+            const embed = getYouTubeEmbed(activeProject?.videoUrl);
+            c.innerHTML = embed
+                ? `<div class="aspect-video w-full bg-navy"><iframe src="${embed}" class="w-full h-full" frameborder="0" allowfullscreen></iframe></div>`
+                : `<div class="py-16 text-center text-stone text-[18px] border border-line bg-sand/30">โครงการนี้ยังไม่มีวิดีโอบันทึก</div>`;
+        }
+        function renderBoq() {
+            const tbody = document.getElementById('d-boq-tbody');
+            const boq = activeProject?.boq || [];
+            const total = calcBoqTotal(boq);
+            const scanWrap = document.getElementById('d-boq-scan-wrap');
+            if (activeProject?.boqScanUrl) {
+                document.getElementById('d-boq-scan-img').src = activeProject.boqScanUrl;
+                document.getElementById('d-boq-scan-link').href = activeProject.boqScanUrl;
+                scanWrap.classList.remove('hidden');
+            } else {
+                scanWrap.classList.add('hidden');
+            }
+            tbody.innerHTML = boq.length ? boq.map(r => {
+                const mat = Number(r.material) || 0, lab = Number(r.labor) || 0;
+                return `<tr>
+                    <td class="text-navy font-medium whitespace-nowrap">${escapeHtml(r.category)}</td>
+                    <td class="text-stone">${escapeHtml(r.item)}</td>
+                    <td class="text-right text-stone whitespace-nowrap">${escapeHtml(r.qty || '-')}</td>
+                    <td class="text-right text-charcoal whitespace-nowrap">${fmt(mat)}</td>
+                    <td class="text-right text-charcoal whitespace-nowrap">${fmt(lab)}</td>
+                    <td class="text-right font-semibold text-navy whitespace-nowrap">${fmt(mat + lab)}</td>
+                </tr>`;
+            }).join('') : `<tr><td colspan="6" class="py-10 text-center text-stone">ยังไม่มีรายการ BOQ</td></tr>`;
+            document.getElementById('d-boq-total-top').textContent = fmt(total);
+            document.getElementById('d-boq-total-foot').textContent = fmt(total);
+        }
+
+        // Owner Login & Inline Edit
+        window.handleOwnerNavClick = function() {
+            if (isOwner) openProjectFormModal();
+            else {
+                document.getElementById('owner-pw-input').value = '';
+                document.getElementById('login-error').classList.add('hidden');
+                document.getElementById('login-modal').classList.remove('hidden');
+            }
+        };
+        window.closeLoginModal = () => document.getElementById('login-modal').classList.add('hidden');
+        window.handleOwnerLogin = function(e) {
+            e.preventDefault();
+            if (document.getElementById('owner-pw-input').value.trim() === 'RUANGSAKTRI03') {
+                isOwner = true; closeLoginModal(); updateOwnerUI();
+                showToast('เข้าสู่ระบบเจ้าของระบบเรียบร้อย');
+            } else {
+                const err = document.getElementById('login-error');
+                err.textContent = 'รหัสผ่านไม่ถูกต้อง'; err.classList.remove('hidden');
+            }
+        };
+        window.logoutAdmin = function() {
+            isOwner = false;
+            if (isTextEditMode) toggleInlineTextEdit();
+            updateOwnerUI();
+            showToast('ออกจากระบบแล้ว');
+        };
+        function updateOwnerUI() {
+            document.getElementById('admin-bar').classList.toggle('hidden', !isOwner);
+            const addBtn = document.getElementById('portfolio-add-btn');
+            addBtn.classList.toggle('hidden', !isOwner);
+            addBtn.classList.toggle('inline-flex', isOwner);
+            const estAdminBtn = document.getElementById('estimator-admin-price-btn');
+            if (estAdminBtn) estAdminBtn.classList.toggle('hidden', !isOwner);
+            const anonSvg = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18"></path><path d="M6 10l1.5-5.5a1 1 0 0 1 1-.7h7a1 1 0 0 1 1 .7L18 10"></path><circle cx="8" cy="16" r="2.5"></circle><circle cx="16" cy="16" r="2.5"></circle><path d="M10.5 16h3"></path></svg>';
+            document.getElementById('owner-nav-text').innerHTML = isOwner ? '＋' : anonSvg;
+            document.getElementById('owner-nav-text-mobile').innerHTML = isOwner ? '＋ เพิ่มผลงาน' : anonSvg;
+            renderPortfolio();
+            renderComments();
+        }
+
+        const EDITABLE_SELECTOR = 'h1, h2, h3, p, section a, footer span, .trust-editable, .contact-editable';
+        function loadCustomPageTexts() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(TEXT_STORAGE_KEY) || '{}');
+                document.querySelectorAll(EDITABLE_SELECTOR).forEach((el, idx) => {
+                    if (saved[idx]) el.textContent = saved[idx];
+                });
+            } catch {}
+        }
+        function saveCustomPageTexts() {
+            try {
+                const data = {};
+                document.querySelectorAll(EDITABLE_SELECTOR).forEach((el, idx) => {
+                    if (el.textContent.trim()) data[idx] = el.textContent;
+                });
+                localStorage.setItem(TEXT_STORAGE_KEY, JSON.stringify(data));
+            } catch {}
+        }
+        window.toggleInlineTextEdit = function() {
+            if (!isOwner) return;
+            isTextEditMode = !isTextEditMode;
+            const btn = document.getElementById('toggle-edit-text-btn');
+            const nodes = document.querySelectorAll(EDITABLE_SELECTOR);
+            if (isTextEditMode) {
+                btn.textContent = 'บันทึกและปิดโหมดแก้ข้อความ';
+                btn.classList.add('bg-amber', 'border-amber');
+                nodes.forEach(el => {
+                    if (el.closest('#admin-bar') || el.closest('#detail-modal') || el.closest('#form-modal')) return;
+                    el.setAttribute('contenteditable', 'true');
+                    el.classList.add('outline', 'outline-1', 'outline-dashed', 'outline-amber/70', 'rounded-sm');
+                });
+                showToast('คลิกที่ข้อความบนหน้าเว็บเพื่อแก้ไขได้เลย');
+            } else {
+                btn.textContent = 'เปิดโหมดแก้ข้อความหน้าเว็บ';
+                btn.classList.remove('bg-amber', 'border-amber');
+                nodes.forEach(el => {
+                    el.removeAttribute('contenteditable');
+                    el.classList.remove('outline', 'outline-1', 'outline-dashed', 'outline-amber/70', 'rounded-sm');
+                });
+                saveCustomPageTexts();
+                showToast('บันทึกข้อความหน้าเว็บเรียบร้อยแล้ว');
+            }
+        };
+
+        // BOQ Scan & Form Helpers
+        window.handleBoqScanUpload = function(e) {
+            const file = e.target.files?.[0]; if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (evt) => {
+                const img = new Image();
+                img.onload = () => {
+                    const scale = Math.min(1200 / img.width, 1);
+                    const w = Math.round(img.width * scale), h = Math.round(img.height * scale);
+                    const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
+                    const ctx = canvas.getContext('2d'); ctx.drawImage(img, 0, 0, w, h);
+                    ctx.save(); ctx.translate(w / 2, h / 2); ctx.rotate(-Math.PI / 6);
+                    ctx.font = `bold ${Math.max(24, Math.round(w / 14))}px Montserrat, sans-serif`;
+                    ctx.fillStyle = 'rgba(17, 34, 51, 0.16)'; ctx.textAlign = 'center';
+                    for (let y = -h; y < h * 1.2; y += Math.max(120, Math.round(h / 4)))
+                        for (let x = -w; x < w * 1.2; x += Math.max(320, Math.round(w / 2)))
+                            ctx.fillText('CHANGE AT HOME', x, y);
+                    ctx.restore();
+                    const wm = canvas.toDataURL('image/jpeg', 0.82);
+                    document.getElementById('f-boq-scan-data').value = wm;
+                    document.getElementById('f-boq-scan-preview').src = wm;
+                    document.getElementById('f-boq-scan-preview-wrap').classList.remove('hidden');
+                    showToast('คาดลายน้ำ CHANGE AT HOME แล้ว');
+                };
+                img.src = evt.target.result;
+            };
+            reader.readAsDataURL(file);
+        };
+        window.clearBoqScan = function() {
+            document.getElementById('f-boq-scan-input').value = '';
+            document.getElementById('f-boq-scan-data').value = '';
+            document.getElementById('f-boq-scan-preview').src = '';
+            document.getElementById('f-boq-scan-preview-wrap').classList.add('hidden');
+        };
+        window.parseBulkBoqToRows = function() {
+            const raw = document.getElementById('f-boq-bulk-text').value.trim();
+            if (!raw) return;
+            raw.split('\n').map(l => l.trim()).filter(Boolean).forEach(line => {
+                const cols = line.split(/[,\t]+/).map(c => c.trim());
+                if (cols.length >= 2) {
+                    const hasCat = cols.length >= 5;
+                    addBoqRow({
+                        category: hasCat ? cols[0] : 'หมวดทั่วไป',
+                        item: hasCat ? cols[1] : cols[0],
+                        qty: hasCat ? cols[2] : (cols[1] || '1 เหมา'),
+                        material: Number(String(hasCat ? cols[3] : (cols[2] || 0)).replace(/[^0-9.]/g, '')) || 0,
+                        labor: Number(String(hasCat ? cols[4] : (cols[3] || 0)).replace(/[^0-9.]/g, '')) || 0
+                    });
+                }
+            });
+            document.getElementById('f-boq-bulk-text').value = '';
+        };
+
+        window.openProjectFormModal = function(id = null) {
+            if (!isOwner) return;
+            document.getElementById('project-form').reset();
+            document.getElementById('f-gallery-rows').innerHTML = '';
+            document.getElementById('f-boq-rows').innerHTML = '';
+            clearBoqScan();
+            if (id) {
+                const p = projects.find(x => x.id === id); if (!p) return;
+                document.getElementById('form-modal-title').textContent = 'แก้ไขผลงาน';
+                document.getElementById('f-id').value = p.id;
+                document.getElementById('f-title').value = p.title;
+                document.getElementById('f-category').value = p.category;
+                document.getElementById('f-location').value = p.location;
+                document.getElementById('f-area').value = p.area;
+                document.getElementById('f-duration').value = p.duration;
+                document.getElementById('f-cover').value = p.coverUrl;
+                document.getElementById('f-video').value = p.videoUrl || '';
+                document.getElementById('f-description').value = p.description;
+                if (p.boqScanUrl) {
+                    document.getElementById('f-boq-scan-data').value = p.boqScanUrl;
+                    document.getElementById('f-boq-scan-preview').src = p.boqScanUrl;
+                    document.getElementById('f-boq-scan-preview-wrap').classList.remove('hidden');
+                }
+                (p.gallery || []).forEach(g => addGalleryRow(g));
+                (p.boq || []).forEach(b => addBoqRow(b));
+            } else {
+                document.getElementById('form-modal-title').textContent = 'เพิ่มผลงานใหม่';
+                document.getElementById('f-id').value = '';
+                addGalleryRow();
+                addBoqRow({ category: 'งานโครงสร้าง', item: 'งานรื้อถอนและเสริมโครงสร้าง', qty: '1 เหมา', material: 0, labor: 0 });
+            }
+            updateFormBoqGrand();
+            document.getElementById('form-modal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        };
+        window.closeProjectFormModal = function() {
+            document.getElementById('form-modal').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        };
+        window.addGalleryRow = function(data = { url: '', type: 'After', caption: '' }) {
+            const d = document.createElement('div');
+            d.className = 'gal-row grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center';
+            d.innerHTML = `
+                <input type="url" class="gal-url sm:col-span-5 bg-transparent border-b border-line py-1.5 text-[16px] focus:outline-none focus:border-navy" placeholder="URL รูปภาพ" value="${data.url || ''}">
+                <select class="gal-type sm:col-span-3 bg-paper border-b border-line py-1.5 text-[16px] focus:outline-none">
+                    <option value="Before" ${data.type === 'Before' ? 'selected' : ''}>ก่อนรีโนเวต (Before)</option>
+                    <option value="After" ${data.type === 'After' ? 'selected' : ''}>หลังรีโนเวต (After)</option>
+                    <option value="3D" ${data.type === '3D' ? 'selected' : ''}>ภาพจำลอง 3D</option>
+                </select>
+                <input type="text" class="gal-caption sm:col-span-3 bg-transparent border-b border-line py-1.5 text-[16px] focus:outline-none" placeholder="คำอธิบายสั้นๆ" value="${data.caption || ''}">
+                <button type="button" onclick="this.closest('.gal-row').remove()" class="sm:col-span-1 text-[16px] text-stone hover:text-red-700">ลบ</button>`;
+            document.getElementById('f-gallery-rows').appendChild(d);
+        };
+        window.addBoqRow = function(data = { category: 'งานโครงสร้าง', item: '', qty: '1 เหมา', material: 0, labor: 0 }) {
+            const tr = document.createElement('tr');
+            tr.className = 'boq-row';
+            tr.innerHTML = `
+                <td class="py-2 pr-2"><input type="text" class="b-cat w-full bg-transparent border-b border-line py-1 focus:outline-none" value="${data.category || ''}"></td>
+                <td class="py-2 pr-2"><input type="text" class="b-item w-full bg-transparent border-b border-line py-1 focus:outline-none" value="${data.item || ''}" placeholder="รายการงาน"></td>
+                <td class="py-2 pr-2"><input type="text" class="b-qty w-full bg-transparent border-b border-line py-1 focus:outline-none" value="${data.qty || ''}"></td>
+                <td class="py-2 pr-2"><input type="number" oninput="updateFormBoqGrand()" class="b-mat w-full bg-transparent border-b border-line py-1 text-right focus:outline-none" value="${data.material ?? 0}"></td>
+                <td class="py-2 pr-2"><input type="number" oninput="updateFormBoqGrand()" class="b-lab w-full bg-transparent border-b border-line py-1 text-right focus:outline-none" value="${data.labor ?? 0}"></td>
+                <td class="py-2 pr-2 text-right font-semibold text-navy b-sum">0</td>
+                <td class="py-2 text-center"><button type="button" onclick="this.closest('.boq-row').remove(); updateFormBoqGrand();" class="text-stone hover:text-red-700">ลบ</button></td>`;
+            document.getElementById('f-boq-rows').appendChild(tr);
+            updateFormBoqGrand();
+        };
+        window.updateFormBoqGrand = function() {
+            let grand = 0;
+            document.querySelectorAll('#f-boq-rows .boq-row').forEach(tr => {
+                const sum = (Number(tr.querySelector('.b-mat').value) || 0) + (Number(tr.querySelector('.b-lab').value) || 0);
+                grand += sum; tr.querySelector('.b-sum').textContent = fmt(sum);
+            });
+            document.getElementById('f-boq-grand').textContent = fmt(grand);
+        };
+        window.handleProjectSave = async function(e) {
+            e.preventDefault(); if (!isOwner) return;
+            const id = document.getElementById('f-id').value;
+            const gallery = [];
+            document.querySelectorAll('#f-gallery-rows .gal-row').forEach(r => {
+                const url = r.querySelector('.gal-url').value.trim();
+                if (url) gallery.push({ url, type: r.querySelector('.gal-type').value, caption: r.querySelector('.gal-caption').value.trim() });
+            });
+            const boq = [];
+            document.querySelectorAll('#f-boq-rows .boq-row').forEach(tr => {
+                const item = tr.querySelector('.b-item').value.trim();
+                if (item) boq.push({
+                    category: tr.querySelector('.b-cat').value.trim() || 'หมวดทั่วไป',
+                    item, qty: tr.querySelector('.b-qty').value.trim(),
+                    material: Number(tr.querySelector('.b-mat').value) || 0,
+                    labor: Number(tr.querySelector('.b-lab').value) || 0
+                });
+            });
+            const payload = {
+                title: document.getElementById('f-title').value.trim(),
+                category: document.getElementById('f-category').value,
+                location: document.getElementById('f-location').value.trim(),
+                area: Number(document.getElementById('f-area').value) || 0,
+                duration: document.getElementById('f-duration').value.trim(),
+                coverUrl: document.getElementById('f-cover').value.trim(),
+                videoUrl: document.getElementById('f-video').value.trim(),
+                description: document.getElementById('f-description').value.trim(),
+                gallery, boq,
+                boqScanUrl: document.getElementById('f-boq-scan-data').value || '',
+                createdAt: Date.now()
+            };
+            try {
+                if (useFirestore && db) {
+                    const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'projects');
+                    if (id) await updateDoc(doc(colRef, id), payload);
+                    else await addDoc(colRef, payload);
+                } else {
+                    if (id) {
+                        const idx = projects.findIndex(p => p.id === id);
+                        if (idx !== -1) projects[idx] = { id, ...payload };
+                    } else {
+                        projects.unshift({ id: 'cah-' + Date.now(), ...payload });
+                    }
+                    saveLocalFallback(); renderPortfolio();
+                }
+                closeProjectFormModal();
+                showToast('บันทึกผลงานเรียบร้อยแล้ว');
+            } catch { showToast('เกิดข้อผิดพลาดในการบันทึกข้อมูล'); }
+        };
+        window.deleteProject = async function(id) {
+            if (!isOwner) return;
+            try {
+                if (useFirestore && db) await deleteDoc(doc(collection(db, 'artifacts', appId, 'public', 'data', 'projects'), id));
+                else { projects = projects.filter(p => p.id !== id); saveLocalFallback(); renderPortfolio(); }
+                showToast('ลบรายการผลงานเรียบร้อยแล้ว');
+            } catch {}
+        };
+
+        // Estimator
+        window.syncAreaSlider = (v) => { document.getElementById('est-area-input').value = v; calculateEstimate(false); };
+        window.syncAreaInput = (v) => {
+            const n = Math.max(20, Math.min(1500, Number(v) || 20));
+            document.getElementById('est-area-slider').value = Math.min(800, n);
+            calculateEstimate(false);
+        };
+        const ENGINEER_MESSAGES = [
+            'รอสักครู่นะครับ ขณะนี้กำลังคำนวณงบประมาณให้ครับ...',
+            'กำลังวัดพื้นที่และจัดหมวดหมู่ BOQ...',
+            'กำลังตรวจสอบราคาวัสดุและค่าแรงล่าสุด...'
+        ];
+        let engTimer = null;
+        window.calculateEstimate = function(withLoader = false) {
+            try {
+                const doCalc = () => {
+                    const type = document.querySelector('input[name="est-type"]:checked').value;
+                    const grade = document.querySelector('input[name="est-grade"]:checked').value;
+                    const area = Math.max(20, Number(document.getElementById('est-area-input').value) || 20);
+                    const rate = priceConfig.rates[type][grade];
+                    let base = area * rate, addon = 0; const names = [];
+                    priceConfig.categories.forEach(cat => {
+                        if (cat.checked) {
+                            const cost = cat.mode === 'per_sqm' ? area * cat.price : cat.price;
+                            addon += cost;
+                            names.push(cat.label);
+                        }
+                    });
+                    const total = base + addon;
+                    const min = Math.round((total * 0.92) / 10000) * 10000;
+                    const max = Math.round((total * 1.10) / 10000) * 10000;
+                    document.getElementById('est-rate-label').textContent = `~${fmt(rate)} บาท / ตร.ม.`;
+                    document.getElementById('est-range').textContent = `${fmt(min)} — ${fmt(max)}`;
+                    document.getElementById('est-addon-note').textContent = names.length
+                        ? `รวมหมวดหมู่เพิ่มเติม: ${names.join(', ')}`
+                        : 'ไม่ได้เลือกหมวดหมู่เพิ่มเติม';
+                    document.getElementById('bk-struct').textContent = `~${fmt(Math.round(total * 0.38))} บาท`;
+                    document.getElementById('bk-arch').textContent = `~${fmt(Math.round(total * 0.34))} บาท`;
+                    document.getElementById('bk-mep').textContent = `~${fmt(Math.round(total * 0.16))} บาท`;
+                    document.getElementById('bk-ops').textContent = `~${fmt(Math.round(total * 0.12))} บาท`;
+                };
+                const loader = document.getElementById('engineer-loader');
+                const msgEl = document.getElementById('engineer-msg');
+                if (withLoader && loader) {
+                    clearTimeout(engTimer);
+                    if (msgEl) msgEl.textContent = ENGINEER_MESSAGES[Math.floor(Math.random() * ENGINEER_MESSAGES.length)];
+                    loader.classList.remove('hidden');
+                    engTimer = setTimeout(() => { doCalc(); loader.classList.add('hidden'); }, 1200);
+                } else { doCalc(); }
+            } catch {}
+        };
+
+        function setupSmartHeader() {
+            const header = document.getElementById('main-header'); if (!header) return;
+            let lastY = window.scrollY;
+            window.addEventListener('scroll', () => {
+                const y = window.scrollY;
+                if (y > 180 && y > lastY + 12) header.classList.add('header-hidden');
+                else if (y < lastY - 12 || y <= 180) header.classList.remove('header-hidden');
+                lastY = y;
+            }, { passive: true });
+            document.addEventListener('mousemove', (e) => { if (e.clientY <= 24) header.classList.remove('header-hidden'); }, { passive: true });
+        }
+
+        window.sendEstimateToContact = function() {
+            const typeMap = { commercial: 'อาคารพาณิชย์/รีโนเวต', house: 'บ้านพักอาศัย', extension: 'ต่อเติม/ตกแต่งภายใน' };
+            const gradeMap = { standard: 'Standard', premium: 'Premium', luxury: 'Luxury' };
+            const selectedCats = [];
+            priceConfig.categories.forEach(cat => {
+                if (cat.checked) selectedCats.push(`  • ${cat.label}`);
+            });
+            document.getElementById('contact-message').value =
+                `ขอใบเสนอราคาจริง\n- ประเภทงาน: ${typeMap[document.querySelector('input[name="est-type"]:checked').value]}\n- เกรดวัสดุ: ${gradeMap[document.querySelector('input[name="est-grade"]:checked').value]}\n- พื้นที่ใช้สอย: ${document.getElementById('est-area-input').value} ตร.ม.${selectedCats.length ? `\n- หมวดหมู่ที่สนใจ:\n${selectedCats.join('\n')}` : ''}\n- งบประมาณการเบื้องต้น: ${document.getElementById('est-range').textContent} บาท`;
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+            showToast('นำข้อมูลการประเมินใส่ในแบบฟอร์มติดต่อแล้ว');
+        };
+
+        window.toggleMobileMenu = function() {
+            const isHidden = document.getElementById('mobile-menu').classList.toggle('hidden');
+            document.getElementById('menu-open-icon').classList.toggle('hidden', !isHidden);
+            document.getElementById('menu-close-icon').classList.toggle('hidden', isHidden);
+        };
+
+        init();
+    </script>
+</body></html>
